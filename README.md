@@ -24,7 +24,7 @@ Desenvolver uma aplicação web responsiva que funcione como **cardápio digital
 
 * **Desenvolvedores:**
   * Gustavo Scholz — `[Link do GitHub / Perfil]`
-  * Luís Otávio — `[[Link do GitHub / Perfil]](https://github.com/luis0t4vio)`
+  * Luís Otávio — `https://github.com/luis0t4vio`
 * **Cliente Principal:** Arthur Kalil (Proprietário da Doceria By K)
 * **Cliente Reserva:** Carla Paiva (Batuta Congelados)
 ---
