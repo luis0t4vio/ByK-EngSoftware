@@ -62,7 +62,7 @@ O projeto segue uma abordagem **Iterativa e Incremental**, dividida em **4 ciclo
 
 ```bash
 # 1. Clone este repositório
-git clone https://github.com/[usuario]/[nome-do-repositorio].git
+git clone https://github.com/luis0t4vio/ByK-EngSoftware.git
 
 # 2. Acesse a pasta do projeto
 cd [nome-do-repositorio]
