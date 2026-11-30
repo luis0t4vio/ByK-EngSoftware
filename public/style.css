@@ -1,0 +1,84 @@
+:root {
+  --rosa: #e86a92;
+  --rosa-claro: #fde8ef;
+  --marrom: #4a2c2a;
+  --cinza: #f7f3f1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--marrom);
+  background: var(--cinza);
+}
+.topo {
+  background: var(--rosa);
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.topo h1 { margin: 0 0 .25rem; }
+.topo p { margin: 0; opacity: .9; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+.filtros { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+#busca {
+  padding: .7rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  font-size: 1rem;
+  width: 100%;
+}
+.categorias { display: flex; flex-wrap: wrap; gap: .5rem; }
+.categorias button {
+  border: 1px solid var(--rosa);
+  background: #fff;
+  color: var(--rosa);
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: .95rem;
+}
+.categorias button.ativa { background: var(--rosa); color: #fff; }
+
+.status { text-align: center; }
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+  display: flex;
+  flex-direction: column;
+}
+.card .foto {
+  height: 160px;
+  background: var(--rosa-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+.card .foto img { width: 100%; height: 100%; object-fit: cover; }
+.card .corpo { padding: 1rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.card h3 { margin: 0; font-size: 1.05rem; }
+.card .desc { margin: 0; font-size: .9rem; color: #7a6462; flex: 1; }
+.tag {
+  display: inline-block;
+  font-size: .75rem;
+  background: var(--rosa-claro);
+  color: var(--rosa);
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  margin-right: .25rem;
+}
+.preco { font-weight: 700; font-size: 1.15rem; }
+.preco small { text-decoration: line-through; font-weight: 400; color: #999; margin-right: .4rem; }
+
+.rodape { text-align: center; padding: 2rem 1rem; color: #7a6462; }

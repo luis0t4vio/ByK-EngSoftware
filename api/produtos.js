@@ -1,0 +1,47 @@
+const pool = require('../lib/db');
+
+// GET /api/produtos
+// Filtros opcionais: ?categoria=bolos  ?destaque=true  ?busca=chocolate
+module.exports = async (req, res) => {
+  if (req.method !== 'GET') {
+    return res.status(405).json({ erro: 'Método não permitido' });
+  }
+
+  const { categoria, destaque, busca } = req.query;
+  const where = ['p.ativo = TRUE', 'c.ativa = TRUE'];
+  const params = [];
+
+  if (categoria) {
+    params.push(categoria);
+    where.push(`c.slug = $${params.length}`);
+  }
+  if (destaque === 'true') {
+    where.push('p.destaque = TRUE');
+  }
+  if (busca) {
+    params.push(`%${busca}%`);
+    where.push(`p.nome ILIKE $${params.length}`);
+  }
+
+  const sql = `
+    SELECT p.id, p.nome, p.slug, p.descricao,
+           p.preco, p.preco_promocional,
+           COALESCE(p.preco_promocional, p.preco) AS preco_final,
+           p.unidade_venda, p.estoque, p.sob_encomenda, p.vegano, p.destaque,
+           c.nome AS categoria, c.slug AS categoria_slug,
+           i.url AS imagem
+    FROM produtos p
+    JOIN categorias c ON c.id = p.categoria_id
+    LEFT JOIN produto_imagens i ON i.produto_id = p.id AND i.principal
+    WHERE ${where.join(' AND ')}
+    ORDER BY p.nome`;
+
+  try {
+    const { rows } = await pool.query(sql, params);
+    res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
+    res.status(200).json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ erro: 'Erro ao buscar produtos' });
+  }
+};

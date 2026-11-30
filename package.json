@@ -1,0 +1,13 @@
+{
+  "name": "doceria-site",
+  "version": "1.0.0",
+  "description": "Site de uma doceria: HTML/CSS + Node.js + PostgreSQL, deploy na Vercel",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "db:criar": "psql \"$DATABASE_URL\" -f db/schema.sql"
+  },
+  "dependencies": {
+    "pg": "^8.11.0"
+  }
+}
