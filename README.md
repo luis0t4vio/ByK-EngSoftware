@@ -51,10 +51,10 @@ O projeto segue uma abordagem **Iterativa e Incremental**, dividida em **4 ciclo
 
 *(Atualizar conforme definição da arquitetura na Iteração 2)*
 
-* **Front-end:** `[Ex.: HTML5, CSS3, JavaScript / React / Tailwind CSS]`
-* **Back-end:** `[Ex.: Node.js / Python / Firebase]`
-* **Banco de Dados:** `[Ex.: PostgreSQL / MySQL / Firestore]`
-* **Hospedagem / Deploy:** `[Ex.: Vercel / Render / GitHub Pages]`
+* **Front-end:** `HTML, CSS`
+* **Back-end:** `Node.js`
+* **Banco de Dados:** `PostgreSQL`
+* **Hospedagem / Deploy:** `Vercel`
 
 ---
 
@@ -83,11 +83,3 @@ npm run dev
 Em conformidade com as boas práticas de engenharia de software e a **LGPD**:
 * **Dados Fictícios:** Durante todo o desenvolvimento, testes e demonstrações acadêmicas, são utilizados **exclusivamente dados fictícios** (nomes, telefones, endereços e pedidos simulados).
 * **Sigilo Acadêmico:** Registros de entrevistas e artefatos internos têm acesso restrito à dupla e ao docente responsável, sendo descartados ao término do semestre.
-
----
-
-## 📄 Documentação
-
-* `docs/plano-projeto.pdf` — Plano do Projeto (Entrega E1-4)
-* `docs/roteiro-entrevista.pdf` — Roteiro de Levantamento de Requisitos
-* `[Adicionar outros documentos conforme o avanço das iterações]`
