@@ -7,7 +7,7 @@
   <meta name="description" content="K’ookies de 90g: Nutella, Red Velvet, Ovomaltine e um sabor novo toda semana.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Oswald:wght@500&family=Unbounded:wght@800&family=Yellowtail&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,6 +15,7 @@
     <a class="marca" href="#">By K Experience</a>
     <nav aria-label="Principal">
       <a href="#cardapio">Cardápio</a>
+      <a href="#pontos">Onde comprar</a>
       <a href="#sobre">Sobre</a>
       <a href="https://instagram.com/byk.experience">@byk.experience</a>
     </nav>
@@ -41,14 +42,53 @@
     <div id="produtos" class="grupos"></div>
   </main>
 
-  <section id="sobre" class="sobre">
-    <h2>Sobre a By K</h2>
-    <p>A By K Experience é uma loja só de K’ookies de 90g. Os sabores fixos são Nutella, Red Velvet e Ovomaltine, e toda semana tem um sabor novo.</p>
-    <ul class="fatos">
-      <li>O sabor da semana tem preço variável.</li>
-      <li>Também tem Copo Mini K’ookies e Pipoca de Ninho.</li>
-      <li>Pedidos pelo WhatsApp (33) 3277-7070.</li>
+  <section id="pontos" class="pontos">
+    <div class="pontos-topo">
+      <div>
+        <h2>pontos de venda</h2>
+        <p class="sub">onde tem k’ookie.</p>
+      </div>
+      <img class="mini" src="img/mascote.png" alt="" onerror="this.remove()">
+    </div>
+    <ul class="lojas">
+      <li>
+        <h3>sabor artesanal</h3>
+        <p>univale · campus principal</p>
+        <a href="https://instagram.com/saborartesanal.gv">@saborartesanal.gv</a>
+      </li>
+      <li>
+        <h3>batara</h3>
+        <p>delivery</p>
+        <a href="https://instagram.com/batara.oficial">@batara.oficial</a>
+      </li>
+      <li>
+        <h3>padaria d’lourdes</h3>
+        <p>r. israel pinheiro, 4346 – lourdes</p>
+        <a href="https://instagram.com/padariadlourdes">@padariadlourdes</a>
+      </li>
     </ul>
+  </section>
+
+  <section id="sobre" class="quem">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="seta" viewBox="0 0 80 40">
+        <path d="M2 4 C40 3 52 10 62 30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M53 25 L62 32 L68 21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+    <h2>Quem sou eu?</h2>
+    <p class="historia">Tudo começou em 2022, quando passei a fazer doces. Hoje isso é a By K Experience.</p>
+    <div class="mapa">
+      <div class="nota esq" style="grid-row:1"><span>Me chamo Arthur Kalil</span><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></div>
+      <div class="nota esq" style="grid-row:2"><span>Quero que você prove os melhores doces da sua vida</span><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></div>
+      <div class="nota esq" style="grid-row:3"><span>Um jovem empresário cristão</span><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></div>
+      <div class="rosto">
+        <img src="img/arthur.png" alt="Arthur Kalil, da By K Experience" onerror="this.parentNode.classList.add('vazio');this.remove()">
+      </div>
+      <div class="nota dir" style="grid-row:1"><span>Faço doces desde 2022</span><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></div>
+      <div class="nota dir" style="grid-row:2"><span>Estudo Publicidade e Propaganda na Univale</span><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></div>
+    </div>
+    <p class="assina">By K.</p>
   </section>
 
   <footer id="contato" class="rodape">
