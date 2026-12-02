@@ -27,14 +27,14 @@ module.exports = async (req, res) => {
     SELECT p.id, p.nome, p.slug, p.descricao,
            p.preco, p.preco_promocional,
            COALESCE(p.preco_promocional, p.preco) AS preco_final,
-           p.unidade_venda, p.estoque, p.sob_encomenda, p.vegano, p.destaque,
+           p.preco_variavel, p.unidade_venda, p.estoque, p.sob_encomenda, p.vegano, p.destaque,
            c.nome AS categoria, c.slug AS categoria_slug,
            i.url AS imagem
     FROM produtos p
     JOIN categorias c ON c.id = p.categoria_id
     LEFT JOIN produto_imagens i ON i.produto_id = p.id AND i.principal
     WHERE ${where.join(' AND ')}
-    ORDER BY p.nome`;
+    ORDER BY c.id, p.id`;
 
   try {
     const { rows } = await pool.query(sql, params);

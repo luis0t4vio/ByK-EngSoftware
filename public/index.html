@@ -3,75 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doceria | Bolos, doces e tortas feitos em pequenas fornadas</title>
-  <meta name="description" content="Bolos, brigadeiros e tortas feitos por encomenda e para retirar na loja.">
+  <title>By K Experience | K’ookies de 90g</title>
+  <meta name="description" content="K’ookies de 90g: Nutella, Red Velvet, Ovomaltine e um sabor novo toda semana.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topo">
-    <a class="marca" href="#">Doceria</a>
+    <a class="marca" href="#">By K Experience</a>
     <nav aria-label="Principal">
       <a href="#cardapio">Cardápio</a>
-      <a href="#sobre">Sobre nós</a>
-      <a href="#contato">Contato</a>
+      <a href="#sobre">Sobre</a>
+      <a href="https://instagram.com/byk.experience">@byk.experience</a>
     </nav>
   </header>
 
   <section class="hero">
+    <div class="hero-marca" aria-hidden="true">BY K</div>
     <div class="hero-texto">
-      <h1>Doces feitos em pequenas fornadas</h1>
-      <p>Bolos, brigadeiros e tortas preparados no dia, por encomenda ou para retirar na loja.</p>
+      <h1>K’ookies de 90g</h1>
+      <p>Nutella, Red Velvet, Ovomaltine e um sabor diferente toda semana.</p>
       <div class="acoes">
-        <a class="botao" href="#cardapio">Ver cardápio</a>
-        <a class="botao-link" href="https://wa.me/55DDDNUMERO">Encomendar pelo WhatsApp</a>
+        <a class="pilula" href="https://wa.me/553332777070">Peça agora</a>
+        <a class="link" href="#cardapio">Ver cardápio</a>
       </div>
     </div>
-    <div class="foto foto-hero">
-      <img src="img/hero.jpg" alt="Bolo de chocolate recém-saído do forno" onerror="this.remove()">
+    <div class="foto">
+      <img src="img/hero.jpg" alt="K’ookies da By K Experience" onerror="this.remove()">
     </div>
   </section>
 
   <section id="sobre" class="sobre">
-    <div class="foto foto-sobre">
-      <img src="img/sobre.jpg" alt="Nossa cozinha" onerror="this.remove()">
-    </div>
-    <div class="sobre-texto">
-      <h2>Cozinha pequena, receita de casa</h2>
-      <p>Tudo aqui é feito em quantidades pequenas, com ingredientes que a gente escolhe pessoalmente. Por isso o cardápio muda um pouco ao longo da semana, e alguns bolos só saem por encomenda.</p>
-      <ul class="fatos">
-        <li><strong>Feito no dia.</strong> Nada fica dias na vitrine.</li>
-        <li><strong>Encomendas.</strong> Bolos personalizados com 2 dias de antecedência.</li>
-        <li><strong>Retirada na loja.</strong> Combine o horário pelo WhatsApp.</li>
-      </ul>
-    </div>
+    <h2>Sobre a By K</h2>
+    <p>A By K Experience é uma loja só de K’ookies de 90g. Os sabores fixos são Nutella, Red Velvet e Ovomaltine, e toda semana tem um sabor novo.</p>
+    <ul class="fatos">
+      <li>O sabor da semana tem preço variável.</li>
+      <li>Também tem Copo Mini K’ookies e Pipoca de Ninho.</li>
+      <li>Pedidos pelo WhatsApp (33) 3277-7070.</li>
+    </ul>
   </section>
 
   <main id="cardapio" class="cardapio">
     <h2>Cardápio</h2>
-    <div class="filtros">
-      <input type="search" id="busca" placeholder="Buscar produto" aria-label="Buscar produto">
-      <div id="categorias" class="categorias"></div>
-    </div>
     <p id="status" class="status" role="status">Carregando...</p>
-    <section id="produtos" class="grade"></section>
+    <div id="produtos" class="grupos"></div>
   </main>
 
   <footer id="contato" class="rodape">
-    <div>
-      <h2>Pedidos</h2>
-      <p><a href="https://wa.me/55DDDNUMERO">WhatsApp (DDD) 90000-0000</a></p>
-    </div>
-    <div>
-      <h2>Onde estamos</h2>
-      <p>Rua Exemplo, 123<br>Bairro, Cidade</p>
-    </div>
-    <div>
-      <h2>Horário</h2>
-      <p>Ter a sáb, 9h às 18h<br>Dom, 9h às 13h</p>
-    </div>
+    <img src="img/mascote.png" alt="Mascote da By K" onerror="this.remove()">
+    <p>
+      <a href="https://wa.me/553332777070">WhatsApp (33) 3277-7070</a><br>
+      <a href="https://instagram.com/byk.experience">@byk.experience</a>
+    </p>
+    <a class="pilula" href="https://wa.me/553332777070">Peça agora</a>
   </footer>
 
   <script src="app.js"></script>
