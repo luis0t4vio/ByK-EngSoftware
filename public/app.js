@@ -166,7 +166,7 @@ document.getElementById('limpar').onclick = () => { carrinho = {}; salvar(); atu
 
 carregar();
 
-// "BY K EXPERIENCE" ocupa toda a lateral do hero (na vertical) ou a largura dele (no celular)
+// "BY K EXPERIENCE": na vertical (desktop) cobre a altura inteira da tela; no celular vira uma faixa na largura do hero
 function ajustarMarca() {
   const hero = document.querySelector('.hero');
   const marca = document.querySelector('.hero-marca');
@@ -176,11 +176,11 @@ function ajustarMarca() {
   marca.style.fontSize = '100px';
   const medida = marca.firstElementChild.getBoundingClientRect();
   const alvo = vertical
-    ? hero.clientHeight
+    ? window.innerHeight
     : hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const fs = (100 * alvo) / (vertical ? medida.height : medida.width);
   marca.style.fontSize = fs + 'px';
-  hero.style.setProperty('--fs', fs + 'px');
+  document.documentElement.style.setProperty('--fs', fs + 'px');
 }
 document.fonts.ready.then(ajustarMarca);
 window.addEventListener('load', ajustarMarca);

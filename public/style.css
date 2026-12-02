@@ -29,11 +29,11 @@ a { color: inherit; }
   gap: clamp(1.5rem, 5vw, 4rem);
   align-items: center;
   min-height: clamp(500px, 75svh, 760px);
-  padding: clamp(2rem, 5vw, 4rem) var(--margem) clamp(2rem, 5vw, 4rem) calc(var(--fs) * .8 + clamp(1.5rem, 4vw, 3rem));
+  padding: clamp(2rem, 5vw, 4rem) var(--margem) clamp(2rem, 5vw, 4rem) var(--margem);
   border-top: 2px solid var(--azul);
 }
 .hero-marca {
-  position: absolute; left: -.04em; top: 0; bottom: 0;
+  position: fixed; left: -.04em; top: 0; bottom: 0; pointer-events: none;
   writing-mode: vertical-rl; transform: rotate(180deg);
   font: 800 var(--fs)/.8 var(--display);
   white-space: nowrap; text-align: center; user-select: none;
@@ -152,3 +152,8 @@ a { color: inherit; }
 .pilula.cheia { display: block; text-align: center; background: var(--azul); color: var(--creme); }
 .pilula.cheia:hover { background: var(--creme); color: var(--azul); border-color: var(--azul); }
 .link-btn { display: block; margin: .9rem auto 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* desktop: a faixa fica fixa e cobre toda a lateral esquerda da tela; o conteúdo começa depois dela */
+@media (min-width: 801px) {
+  body { padding-left: calc(var(--fs) * .8 + clamp(1rem, 3vw, 2.5rem)); }
+}
