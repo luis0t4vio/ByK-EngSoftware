@@ -28,7 +28,7 @@ a { color: inherit; }
   grid-template-columns: 1.1fr .9fr;
   gap: clamp(1.5rem, 5vw, 4rem);
   align-items: center;
-  min-height: 480px;
+  min-height: clamp(500px, 75svh, 760px);
   padding: clamp(2rem, 5vw, 4rem) var(--margem) clamp(2rem, 5vw, 4rem) calc(var(--fs) * .8 + clamp(1.5rem, 4vw, 3rem));
   border-top: 2px solid var(--azul);
 }
@@ -36,8 +36,9 @@ a { color: inherit; }
   position: absolute; left: -.04em; top: 0; bottom: 0;
   writing-mode: vertical-rl; transform: rotate(180deg);
   font: 800 var(--fs)/.8 var(--display);
-  white-space: nowrap; user-select: none;
+  white-space: nowrap; text-align: center; user-select: none;
 }
+.hero-marca span { display: inline-block; }
 .hero p { max-width: 30rem; margin: 1.25rem 0 2rem; font-size: 1.2rem; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .pilula {
@@ -50,7 +51,7 @@ a { color: inherit; }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* blocos com filete azul no topo, como no cardápio */
-.pontos, .quem, .cardapio {
+.pdv, .quem, .cardapio {
   width: min(1000px, 100% - 2 * var(--margem));
   margin: 0 auto;
   padding: 1.5rem 0 clamp(2.5rem, 6vw, 4rem);
@@ -75,14 +76,15 @@ a { color: inherit; }
 .rodape .pilula:hover { background: var(--creme); color: var(--azul); border-color: var(--creme); }
 
 @media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; padding-left: var(--margem); }
+  .hero-marca { position: static; writing-mode: horizontal-tb; transform: none; line-height: 1; text-align: left; }
   .foto { min-height: 240px; }
 }
 
 /* pontos de venda: voz minúscula e pesada, como no post */
 .pontos-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-.pontos h2 { font: 800 clamp(2.4rem, 7vw, 4.5rem)/.95 var(--texto); letter-spacing: -.03em; }
-.pontos .sub { margin: .6rem 0 0; font-weight: 700; }
+.pdv h2 { font: 800 clamp(2.4rem, 7vw, 4.5rem)/.95 var(--texto); letter-spacing: -.03em; }
+.pdv .sub { margin: .6rem 0 0; font-weight: 700; }
 .mini { height: clamp(70px, 12vw, 110px); }
 .lojas { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
 .lojas h3 { font: 800 clamp(1.5rem, 3.5vw, 2rem)/1.05 var(--texto); letter-spacing: -.02em; }

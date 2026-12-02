@@ -165,3 +165,23 @@ document.getElementById('limpar').onclick = () => { carrinho = {}; salvar(); atu
 }));
 
 carregar();
+
+// "BY K EXPERIENCE" ocupa toda a lateral do hero (na vertical) ou a largura dele (no celular)
+function ajustarMarca() {
+  const hero = document.querySelector('.hero');
+  const marca = document.querySelector('.hero-marca');
+  if (!hero || !marca) return;
+  const vertical = getComputedStyle(marca).writingMode.startsWith('vertical');
+  const cs = getComputedStyle(hero);
+  marca.style.fontSize = '100px';
+  const medida = marca.firstElementChild.getBoundingClientRect();
+  const alvo = vertical
+    ? hero.clientHeight
+    : hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const fs = (100 * alvo) / (vertical ? medida.height : medida.width);
+  marca.style.fontSize = fs + 'px';
+  hero.style.setProperty('--fs', fs + 'px');
+}
+document.fonts.ready.then(ajustarMarca);
+window.addEventListener('load', ajustarMarca);
+window.addEventListener('resize', ajustarMarca);
