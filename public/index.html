@@ -3,27 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doceria | Doces e bolos artesanais</title>
+  <title>Doceria | Bolos, doces e tortas feitos em pequenas fornadas</title>
+  <meta name="description" content="Bolos, brigadeiros e tortas feitos por encomenda e para retirar na loja.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topo">
-    <h1>🧁 Doceria</h1>
-    <p>Doces e bolos feitos com carinho</p>
+    <a class="marca" href="#">Doceria</a>
+    <nav aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#contato">Contato</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="filtros">
-      <input type="search" id="busca" placeholder="Buscar produto...">
-      <div id="categorias" class="categorias"></div>
-    </section>
+  <section class="hero">
+    <div class="hero-texto">
+      <h1>Doces feitos em pequenas fornadas</h1>
+      <p>Bolos, brigadeiros e tortas preparados no dia, por encomenda ou para retirar na loja.</p>
+      <div class="acoes">
+        <a class="botao" href="#cardapio">Ver cardápio</a>
+        <a class="botao-link" href="https://wa.me/55DDDNUMERO">Encomendar pelo WhatsApp</a>
+      </div>
+    </div>
+    <div class="foto foto-hero">
+      <img src="img/hero.jpg" alt="Bolo de chocolate recém-saído do forno" onerror="this.remove()">
+    </div>
+  </section>
 
-    <p id="status" class="status">Carregando...</p>
+  <section id="sobre" class="sobre">
+    <div class="foto foto-sobre">
+      <img src="img/sobre.jpg" alt="Nossa cozinha" onerror="this.remove()">
+    </div>
+    <div class="sobre-texto">
+      <h2>Cozinha pequena, receita de casa</h2>
+      <p>Tudo aqui é feito em quantidades pequenas, com ingredientes que a gente escolhe pessoalmente. Por isso o cardápio muda um pouco ao longo da semana, e alguns bolos só saem por encomenda.</p>
+      <ul class="fatos">
+        <li><strong>Feito no dia.</strong> Nada fica dias na vitrine.</li>
+        <li><strong>Encomendas.</strong> Bolos personalizados com 2 dias de antecedência.</li>
+        <li><strong>Retirada na loja.</strong> Combine o horário pelo WhatsApp.</li>
+      </ul>
+    </div>
+  </section>
+
+  <main id="cardapio" class="cardapio">
+    <h2>Cardápio</h2>
+    <div class="filtros">
+      <input type="search" id="busca" placeholder="Buscar produto" aria-label="Buscar produto">
+      <div id="categorias" class="categorias"></div>
+    </div>
+    <p id="status" class="status" role="status">Carregando...</p>
     <section id="produtos" class="grade"></section>
   </main>
 
-  <footer class="rodape">
-    <p>© Doceria. Todos os direitos reservados.</p>
+  <footer id="contato" class="rodape">
+    <div>
+      <h2>Pedidos</h2>
+      <p><a href="https://wa.me/55DDDNUMERO">WhatsApp (DDD) 90000-0000</a></p>
+    </div>
+    <div>
+      <h2>Onde estamos</h2>
+      <p>Rua Exemplo, 123<br>Bairro, Cidade</p>
+    </div>
+    <div>
+      <h2>Horário</h2>
+      <p>Ter a sáb, 9h às 18h<br>Dom, 9h às 13h</p>
+    </div>
   </footer>
 
   <script src="app.js"></script>
