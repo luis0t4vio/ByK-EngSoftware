@@ -36,7 +36,7 @@ a { color: inherit; }
 }
 .hero-marca {
   position: fixed; left: var(--sx); top: 1.5rem; bottom: 1.5rem; pointer-events: none;
-  writing-mode: vertical-rl; transform: rotate(180deg);
+  writing-mode: vertical-rl; transform: translateY(calc(var(--sobe, 0px) * -1)) rotate(180deg);
   font: 800 var(--fs)/.8 var(--display);
   white-space: nowrap; text-align: center; user-select: none;
 }
@@ -79,7 +79,6 @@ a { color: inherit; }
 
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; padding-left: var(--margem); }
-  .copia { display: none; }
   .hero-marca { position: static; writing-mode: horizontal-tb; transform: none; line-height: 1; text-align: left; }
   .foto { min-height: 240px; }
 }
@@ -159,7 +158,6 @@ a { color: inherit; }
 /* desktop: a faixa fica fixa e cobre toda a lateral esquerda da tela; o conteúdo começa depois dela */
 @media (min-width: 801px) {
   body { padding-left: var(--faixa); }
-  /* o rodapé vai até a borda da tela; a faixa continua por cima dele, em creme */
-  .rodape { position: relative; clip-path: inset(0); margin-left: calc(-1 * var(--faixa)); padding-left: calc(var(--faixa) + var(--margem)); }
-  .copia { color: var(--creme); }
+  /* o rodapé vai até a borda da tela; a faixa para quando ele chega (ver ajustarMarca no app.js) */
+  .rodape { margin-left: calc(-1 * var(--faixa)); padding-left: calc(var(--faixa) + var(--margem)); }
 }

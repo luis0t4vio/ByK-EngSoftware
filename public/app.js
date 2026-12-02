@@ -189,3 +189,19 @@ document.fonts.addEventListener('loadingdone', ajustarMarca);
 document.fonts.ready.then(ajustarMarca);
 window.addEventListener('load', ajustarMarca);
 window.addEventListener('resize', ajustarMarca);
+
+// a faixa acompanha a rolagem, mas sobe junto com o rodapé e para acima dele
+const rodape = document.querySelector('.rodape');
+let aguardando = false;
+function posicionarMarca() {
+  if (!rodape) return;
+  const sobe = Math.max(0, window.innerHeight - rodape.getBoundingClientRect().top);
+  document.documentElement.style.setProperty('--sobe', sobe + 'px');
+}
+window.addEventListener('scroll', () => {
+  if (aguardando) return;
+  aguardando = true;
+  requestAnimationFrame(() => { aguardando = false; posicionarMarca(); });
+}, { passive: true });
+window.addEventListener('resize', posicionarMarca);
+posicionarMarca();
