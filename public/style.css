@@ -97,11 +97,13 @@ a { color: inherit; }
 .rosto { grid-column: 2; grid-row: 1 / 4; width: min(260px, 38vw); aspect-ratio: 3 / 4; }
 .rosto img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); }
 .rosto.vazio { background: var(--azul); border-radius: 50%; }
-.nota { display: flex; flex-direction: column; gap: .3rem; font: 500 clamp(1rem, 2.2vw, 1.3rem)/1.2 "Oswald", var(--texto); text-transform: uppercase; }
-.esq { grid-column: 1; align-items: flex-end; text-align: right; }
-.dir { grid-column: 3; align-items: flex-start; text-align: left; }
-.seta { width: 70px; height: 35px; }
-.dir .seta { transform: scaleX(-1); }
+.nota { display: flex; align-items: center; gap: .6rem; font: 500 clamp(1rem, 2.2vw, 1.3rem)/1.2 "Oswald", var(--texto); text-transform: uppercase; }
+.esq { grid-column: 1; justify-content: flex-end; text-align: right; }
+.dir { grid-column: 3; justify-content: flex-start; text-align: left; }
+.seta { width: 70px; height: 35px; flex: none; transform: rotate(var(--giro, 0deg)); }
+.dir .seta { transform: scaleX(-1) rotate(var(--giro, 0deg)); }
+.baixo { --giro: 25deg; }
+.cima { --giro: -25deg; }
 .assina { margin: 0; font: 400 3rem/1 "Yellowtail", cursive; }
 
 @media (max-width: 700px) {
