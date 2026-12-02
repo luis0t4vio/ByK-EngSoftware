@@ -112,3 +112,41 @@ a { color: inherit; }
   .nota { align-items: center; text-align: center; }
   .seta { display: none; }
 }
+
+/* carrinho */
+.qtd { display: flex; align-items: center; gap: .4rem; }
+.qtd button, .pedido-topo button {
+  width: 1.9rem; height: 1.9rem; padding: 0; display: grid; place-items: center;
+  border: 2px solid var(--azul); border-radius: 50%; background: transparent; color: var(--azul);
+  font: 700 1.1rem/1 var(--texto); cursor: pointer;
+}
+.qtd button:hover, .pedido-topo button:hover { background: var(--azul); color: var(--creme); }
+.qtd span { min-width: 1.2rem; text-align: center; font-weight: 700; }
+
+.barra {
+  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 10;
+  max-width: calc(100% - 2rem); padding: .8rem 1.6rem; cursor: pointer;
+  background: var(--azul); color: var(--creme); border: 2px solid var(--creme); border-radius: 999px;
+  font: 700 1rem var(--texto); box-shadow: 0 6px 20px rgba(10, 63, 159, .35);
+}
+.barra[hidden] { display: none; }
+
+.pedido {
+  width: min(480px, calc(100% - 2rem)); max-height: 90vh; padding: 1.25rem;
+  background: var(--creme); color: var(--azul); border: 2px solid var(--azul); border-radius: 16px;
+}
+.pedido::backdrop { background: rgba(10, 63, 159, .45); }
+.pedido-topo { display: flex; justify-content: space-between; align-items: center; }
+.itens { list-style: none; margin: 1rem 0; padding: 0; }
+.itens li { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; border-bottom: 1px dashed var(--azul); }
+.itens .nome { flex: 1; }
+.itens .sub { font-weight: 700; white-space: nowrap; }
+.total { margin: 0 0 1rem; text-align: right; font-weight: 700; font-size: 1.2rem; }
+.pedido label { display: block; margin-bottom: .8rem; font-weight: 500; }
+.pedido input, .pedido textarea {
+  display: block; width: 100%; margin-top: .25rem; padding: .5rem .7rem;
+  font: inherit; color: var(--azul); background: #fff; border: 1px solid var(--azul); border-radius: 6px;
+}
+.pilula.cheia { display: block; text-align: center; background: var(--azul); color: var(--creme); }
+.pilula.cheia:hover { background: var(--creme); color: var(--azul); border-color: var(--azul); }
+.link-btn { display: block; margin: .9rem auto 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

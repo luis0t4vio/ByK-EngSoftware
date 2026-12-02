@@ -1,5 +1,18 @@
+const WHATS = '553332777070';
+
 const elProdutos = document.getElementById('produtos');
 const elStatus = document.getElementById('status');
+const barra = document.getElementById('barra');
+const dialogo = document.getElementById('pedido');
+const elItens = document.getElementById('itens');
+const elTotal = document.getElementById('total');
+const elNome = document.getElementById('nome');
+const elObs = document.getElementById('obs');
+const elEnviar = document.getElementById('enviar');
+
+const produtos = new Map(); // id -> produto
+let carrinho = {};          // id -> quantidade
+try { carrinho = JSON.parse(localStorage.getItem('carrinho') || '{}'); } catch { carrinho = {}; }
 
 const moeda = (v) =>
   Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -12,14 +25,103 @@ function el(tag, classe, texto) {
   return e;
 }
 
+function salvar() {
+  try { localStorage.setItem('carrinho', JSON.stringify(carrinho)); } catch { /* sem storage, segue */ }
+}
+
+function alterar(id, delta) {
+  const n = Math.max(0, (carrinho[id] || 0) + delta);
+  if (n) carrinho[id] = n; else delete carrinho[id];
+  salvar();
+  atualizar();
+}
+
+function resumo() {
+  let n = 0, total = 0, variavel = false;
+  for (const [id, q] of Object.entries(carrinho)) {
+    const p = produtos.get(Number(id));
+    if (!p) continue;
+    n += q;
+    if (p.preco_variavel) variavel = true; else total += q * Number(p.preco_final);
+  }
+  return { n, total, variavel };
+}
+
+function mensagem() {
+  const linhas = [];
+  for (const [id, q] of Object.entries(carrinho)) {
+    const p = produtos.get(Number(id));
+    if (!p) continue;
+    linhas.push(`${q}x ${p.nome} - ${p.preco_variavel ? 'valor a confirmar' : moeda(q * Number(p.preco_final))}`);
+  }
+  const { total, variavel } = resumo();
+  let t = 'Olá! Quero fazer um pedido na By K Experience:\n\n' + linhas.join('\n') +
+          '\n\nTotal: ' + moeda(total) + (variavel ? ' + itens com valor a confirmar' : '');
+  const nome = elNome.value.trim(), obs = elObs.value.trim();
+  if (nome) t += '\n\nNome: ' + nome;
+  if (obs) t += '\nObservações: ' + obs;
+  return t;
+}
+
+function stepper(p) {
+  const q = carrinho[p.id] || 0;
+  const box = el('div', 'qtd');
+  const mais = el('button', '', '+');
+  mais.type = 'button';
+  mais.setAttribute('aria-label', 'Adicionar ' + p.nome);
+  mais.onclick = () => alterar(p.id, 1);
+  if (q > 0) {
+    const menos = el('button', '', '−');
+    menos.type = 'button';
+    menos.setAttribute('aria-label', 'Remover ' + p.nome);
+    menos.onclick = () => alterar(p.id, -1);
+    box.append(menos, el('span', '', String(q)), mais);
+  } else {
+    box.append(mais);
+  }
+  return box;
+}
+
+function atualizar() {
+  // botões + / − do cardápio
+  document.querySelectorAll('[data-id]').forEach((cel) => {
+    cel.replaceChildren(stepper(produtos.get(Number(cel.dataset.id))));
+  });
+
+  const { n, total, variavel } = resumo();
+  barra.hidden = n === 0;
+  barra.textContent = `Ver pedido · ${n} ${n === 1 ? 'item' : 'itens'} · ${moeda(total)}${variavel ? ' + a confirmar' : ''}`;
+
+  if (dialogo.open) {
+    if (n === 0) { dialogo.close(); return; }
+    elItens.replaceChildren(
+      ...Object.entries(carrinho).filter(([id]) => produtos.has(Number(id))).map(([id, q]) => {
+        const p = produtos.get(Number(id));
+        const li = el('li');
+        li.append(
+          el('span', 'nome', p.nome),
+          stepper(p),
+          el('span', 'sub', p.preco_variavel ? 'a confirmar' : moeda(q * Number(p.preco_final)))
+        );
+        return li;
+      })
+    );
+    elTotal.textContent = 'Total: ' + moeda(total) + (variavel ? ' + a confirmar' : '');
+    elEnviar.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem())}`;
+  }
+}
+
 function linha(p) {
   const li = el('li', 'linha');
   const pontos = el('span', 'pontos');
   pontos.setAttribute('aria-hidden', 'true');
+  const cel = el('div', 'qtd');
+  cel.dataset.id = p.id;
   li.append(
     el('span', 'nome', p.nome),
     pontos,
-    el('span', 'valor', p.preco_variavel ? 'Variável' : moeda(p.preco_final))
+    el('span', 'valor', p.preco_variavel ? 'Variável' : moeda(p.preco_final)),
+    cel
   );
   return li;
 }
@@ -28,28 +130,38 @@ async function carregar() {
   try {
     const resp = await fetch('/api/produtos');
     if (!resp.ok) throw new Error();
-    const produtos = await resp.json();
+    const lista = await resp.json();
 
-    // agrupa por categoria, mantendo a ordem que veio da API
+    lista.forEach((p) => produtos.set(p.id, p));
+    // descarta do carrinho itens que não existem mais no cardápio
+    for (const id of Object.keys(carrinho)) if (!produtos.has(Number(id))) delete carrinho[id];
+
     const grupos = new Map();
-    for (const p of produtos) {
+    for (const p of lista) {
       if (!grupos.has(p.categoria)) grupos.set(p.categoria, []);
       grupos.get(p.categoria).push(p);
     }
-
     elProdutos.replaceChildren(
       ...[...grupos].map(([categoria, itens]) => {
         const grupo = el('section', 'grupo');
-        const lista = el('ul', 'lista');
-        lista.append(...itens.map(linha));
-        grupo.append(el('h3', '', categoria), lista);
+        const ul = el('ul', 'lista');
+        ul.append(...itens.map(linha));
+        grupo.append(el('h3', '', categoria), ul);
         return grupo;
       })
     );
-    elStatus.textContent = produtos.length ? '' : 'Cardápio em atualização.';
+    elStatus.textContent = lista.length ? '' : 'Cardápio em atualização.';
+    atualizar();
   } catch {
     elStatus.textContent = 'Não foi possível carregar o cardápio.';
   }
 }
+
+barra.onclick = () => { dialogo.showModal(); atualizar(); };
+dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
+document.getElementById('limpar').onclick = () => { carrinho = {}; salvar(); atualizar(); };
+[elNome, elObs].forEach((c) => c.addEventListener('input', () => {
+  elEnviar.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem())}`;
+}));
 
 carregar();
