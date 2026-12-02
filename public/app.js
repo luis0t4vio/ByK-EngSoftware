@@ -166,22 +166,26 @@ document.getElementById('limpar').onclick = () => { carrinho = {}; salvar(); atu
 
 carregar();
 
-// "BY K EXPERIENCE": na vertical (desktop) cobre a altura inteira da tela; no celular vira uma faixa na largura do hero
+// "BY K EXPERIENCE": na vertical (desktop) cobre a altura da tela; no celular vira uma faixa na largura do hero
 function ajustarMarca() {
   const hero = document.querySelector('.hero');
-  const marca = document.querySelector('.hero-marca');
+  const marcas = [...document.querySelectorAll('.hero-marca')];
+  const marca = marcas[0];
   if (!hero || !marca) return;
   const vertical = getComputedStyle(marca).writingMode.startsWith('vertical');
   const cs = getComputedStyle(hero);
   marca.style.fontSize = '100px';
   const medida = marca.firstElementChild.getBoundingClientRect();
   const alvo = vertical
-    ? window.innerHeight
+    ? marca.clientHeight
     : hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const fs = (100 * alvo) / (vertical ? medida.height : medida.width);
-  marca.style.fontSize = fs + 'px';
+  marcas.forEach((m) => { m.style.fontSize = fs + 'px'; });
   document.documentElement.style.setProperty('--fs', fs + 'px');
 }
+// refaz a medida quando a fonte Unbounded termina de carregar (antes disso o texto sai com outra largura)
+document.fonts.load('800 100px Unbounded').then(ajustarMarca);
+document.fonts.addEventListener('loadingdone', ajustarMarca);
 document.fonts.ready.then(ajustarMarca);
 window.addEventListener('load', ajustarMarca);
 window.addEventListener('resize', ajustarMarca);
