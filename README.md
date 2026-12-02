@@ -34,23 +34,6 @@ doceria-site/
    ```
    O site abre em http://localhost:3000
 
-## Deploy na Vercel com Neon
-
-1. Crie uma conta em https://neon.com e um projeto (região mais próxima possível, ex.: São Paulo, se disponível).
-2. No painel do Neon, copie a **connection string** (formato `postgresql://usuario:senha@host/neondb?sslmode=require`).
-3. Crie as tabelas no Neon:
-   ```bash
-   psql "SUA_CONNECTION_STRING" -f db/schema.sql
-   ```
-   Alternativa sem instalar nada: cole o conteúdo de `db/schema.sql` no **SQL Editor** do painel do Neon.
-   Atenção: o script começa com `DROP TABLE`, então ele apaga os dados. Rode só na primeira vez.
-4. Suba o projeto para o GitHub.
-5. Na Vercel: **Add New > Project** e importe o repositório.
-6. Conecte o Neon ao projeto, de um destes jeitos:
-   - Painel da Vercel: aba **Storage** > Neon > Connect (as variáveis entram sozinhas), ou
-   - Manualmente: **Settings > Environment Variables**, crie `DATABASE_URL` com a connection string.
-7. Faça o deploy (ou **Redeploy**, se as variáveis foram criadas depois).
-
 ## Endpoints
 
 | Rota | Descrição |
