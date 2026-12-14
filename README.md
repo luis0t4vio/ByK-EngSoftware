@@ -7,7 +7,7 @@ Site de cardápio e pedidos da **By K Experience**, doceria especializada em K�
 | Nome | Matrícula |
 |---|---|
 | Luís Otávio Correa Sabino | 25.1.8116 |
-| _Nome completo do aluno 2_ | _00.0.0000_ |
+| Gustavo Scholz Paiva Pinto | 24.2.8072 |
 
 ## Sumário
 
