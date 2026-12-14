@@ -1,4 +1,3 @@
-// Número que recebe os pedidos: 55 + DDD + número, só dígitos
 const WHATS = '5533999410806';
 
 function formatarTelefone(d) {
