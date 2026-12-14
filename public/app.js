@@ -224,3 +224,47 @@ menuFundo.addEventListener('click', () => abrirMenu(false));
 menu.querySelectorAll('a').forEach((l) => l.addEventListener('click', () => abrirMenu(false)));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('aberto')) abrirMenu(false); });
 window.matchMedia('(min-width: 801px)').addEventListener('change', (e) => { if (e.matches) abrirMenu(false); });
+
+// cookie que acompanha o ponteiro dentro do quadro azul do hero
+(function () {
+  const quadro = document.querySelector('.foto');
+  const cookie = document.getElementById('cookie');
+  if (!quadro || !cookie) return;
+  const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let w = 0, h = 0, tam = 0;
+  let x = 0, y = 0, alvoX = 0, alvoY = 0, giro = 0, rodando = false;
+
+  function medir() {
+    const r = quadro.getBoundingClientRect();
+    w = r.width; h = r.height; tam = cookie.offsetWidth;
+    if (!rodando) { x = alvoX = w / 2; y = alvoY = h / 2; desenhar(); }
+  }
+  function desenhar() {
+    cookie.style.transform = `translate(${x - tam / 2}px, ${y - tam / 2}px) rotate(${giro}deg)`;
+  }
+  function passo() {
+    const dx = alvoX - x, dy = alvoY - y;
+    x += dx * 0.14; y += dy * 0.14;
+    giro += (Math.max(-35, Math.min(35, dx * 0.35)) - giro) * 0.12; // inclina conforme a velocidade
+    desenhar();
+    if (Math.abs(dx) + Math.abs(dy) > 0.3 || Math.abs(giro) > 0.3) requestAnimationFrame(passo);
+    else rodando = false;
+  }
+  function ir(ax, ay) {
+    alvoX = ax; alvoY = ay;
+    if (reduzir) { x = ax; y = ay; giro = 0; desenhar(); return; }
+    if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+  }
+
+  quadro.addEventListener('pointermove', (e) => {
+    const r = quadro.getBoundingClientRect();
+    ir(e.clientX - r.left, e.clientY - r.top);
+  });
+  // ao sair do quadro, o cookie volta para o centro
+  quadro.addEventListener('pointerleave', () => ir(w / 2, h / 2));
+
+  window.addEventListener('resize', medir);
+  window.addEventListener('load', medir);
+  medir();
+})();
