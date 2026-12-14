@@ -1,4 +1,5 @@
-const WHATS = '5533999410806';
+//const WHATS = '5533999410806'; //numero teste
+const WHATS = '553332777070'; //numero oficial
 
 function formatarTelefone(d) {
   const n = d.replace(/^55/, '');
