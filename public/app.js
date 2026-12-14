@@ -1,4 +1,21 @@
-const WHATS = '553332777070';
+// Número que recebe os pedidos (formato internacional, só dígitos: 55 + DDD + número).
+// É a ÚNICA fonte do número: os links e o texto do site são preenchidos a partir dele.
+// Para voltar ao número original da loja: '553332777070'
+const WHATS = '5533999410806';
+
+// (33) 99941-0806 / (33) 3277-7070
+function formatarTelefone(d) {
+  const n = d.replace(/^55/, '');
+  const ddd = n.slice(0, 2), resto = n.slice(2);
+  const corte = resto.length - 4;
+  return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
+}
+
+// links do site que abrem o WhatsApp (data-whats) e textos que mostram o número (data-whats-texto)
+document.querySelectorAll('[data-whats]').forEach((a) => { a.href = `https://wa.me/${WHATS}`; });
+document.querySelectorAll('[data-whats-texto]').forEach((e) => {
+  e.textContent = `WhatsApp ${formatarTelefone(WHATS)}`;
+});
 
 const elProdutos = document.getElementById('produtos');
 const elStatus = document.getElementById('status');
@@ -9,10 +26,18 @@ const elTotal = document.getElementById('total');
 const elNome = document.getElementById('nome');
 const elObs = document.getElementById('obs');
 const elEnviar = document.getElementById('enviar');
+const elPagamento = document.getElementById('pagamento');
+const elAviso = document.getElementById('aviso-pagamento');
 
 const produtos = new Map(); // id -> produto
 let carrinho = {};          // id -> quantidade
-try { carrinho = JSON.parse(localStorage.getItem('carrinho') || '{}'); } catch { carrinho = {}; }
+try {
+  const salvo = JSON.parse(localStorage.getItem('carrinho') || '{}');
+  // aceita só { id: quantidade inteira positiva }; qualquer outra coisa (dado antigo/corrompido) é ignorada
+  for (const [id, q] of Object.entries(salvo && typeof salvo === 'object' ? salvo : {})) {
+    if (Number.isInteger(q) && q > 0) carrinho[id] = q;
+  }
+} catch { carrinho = {}; }
 
 const moeda = (v) =>
   Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -60,8 +85,25 @@ function mensagem() {
   const nome = elNome.value.trim(), obs = elObs.value.trim();
   if (nome) t += '\n\nNome: ' + nome;
   if (obs) t += '\nObservações: ' + obs;
+  t += '\n\nForma de pagamento: ' + elPagamento.value;
   return t;
 }
+
+// Link "Enviar pelo WhatsApp": só funciona com a forma de pagamento escolhida
+function atualizarLink() {
+  const ok = elPagamento.value !== '';
+  elEnviar.setAttribute('aria-disabled', String(!ok));
+  elEnviar.href = ok ? `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem())}` : '#';
+  if (ok) elAviso.hidden = true;
+}
+
+elEnviar.addEventListener('click', (e) => {
+  if (elPagamento.value === '') {
+    e.preventDefault();
+    elAviso.hidden = false;
+    elPagamento.focus();
+  }
+});
 
 function stepper(p) {
   const q = carrinho[p.id] || 0;
@@ -107,7 +149,7 @@ function atualizar() {
       })
     );
     elTotal.textContent = 'Total: ' + moeda(total) + (variavel ? ' + a confirmar' : '');
-    elEnviar.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem())}`;
+    atualizarLink();
   }
 }
 
@@ -135,6 +177,7 @@ async function carregar() {
     lista.forEach((p) => produtos.set(p.id, p));
     // descarta do carrinho itens que não existem mais no cardápio
     for (const id of Object.keys(carrinho)) if (!produtos.has(Number(id))) delete carrinho[id];
+    salvar();
 
     const grupos = new Map();
     for (const p of lista) {
@@ -160,9 +203,7 @@ async function carregar() {
 barra.onclick = () => { dialogo.showModal(); atualizar(); };
 dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
 document.getElementById('limpar').onclick = () => { carrinho = {}; salvar(); atualizar(); };
-[elNome, elObs].forEach((c) => c.addEventListener('input', () => {
-  elEnviar.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem())}`;
-}));
+[elNome, elObs, elPagamento].forEach((c) => c.addEventListener('input', atualizarLink));
 
 carregar();
 

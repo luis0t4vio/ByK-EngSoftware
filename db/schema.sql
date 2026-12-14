@@ -36,6 +36,7 @@ CREATE TABLE produtos (
     ingredientes      TEXT,
     preco             NUMERIC(10,2) NOT NULL CHECK (preco >= 0),
     preco_promocional NUMERIC(10,2) CHECK (preco_promocional >= 0),
+    preco_variavel    BOOLEAN       NOT NULL DEFAULT FALSE,    -- valor a confirmar com a loja (ex.: encomendas)
     unidade_venda     VARCHAR(20)   NOT NULL DEFAULT 'unidade',  -- unidade, kg, caixa, fatia
     peso_gramas       INTEGER CHECK (peso_gramas > 0),
     estoque           INTEGER       NOT NULL DEFAULT 0 CHECK (estoque >= 0),

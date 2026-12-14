@@ -26,6 +26,7 @@ doceria-site/
    psql -U postgres -c "CREATE DATABASE doceria ENCODING 'UTF8';"
    psql -U postgres -d doceria -f db/schema.sql
    ```
+   Se o banco já existia de antes, rode também `psql -U postgres -d doceria -f db/migracao_preco_variavel.sql`.
 2. Copie `.env.example` para `.env.local` e preencha `DATABASE_URL`.
 3. Instale e rode:
    ```bash
@@ -40,3 +41,8 @@ doceria-site/
 |---|---|
 | `GET /api/categorias` | Lista categorias ativas |
 | `GET /api/produtos` | Lista produtos. Filtros: `?categoria=bolos`, `?destaque=true`, `?busca=choc` |
+
+## Número do WhatsApp
+
+Fica em uma única constante, `WHATS`, no topo de `public/app.js`
+(os links e o texto do site são preenchidos a partir dela).

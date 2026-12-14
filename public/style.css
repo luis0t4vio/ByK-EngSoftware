@@ -149,10 +149,13 @@ a { color: inherit; }
 .itens .sub { font-weight: 700; white-space: nowrap; }
 .total { margin: 0 0 1rem; text-align: right; font-weight: 700; font-size: 1.2rem; }
 .pedido label { display: block; margin-bottom: .8rem; font-weight: 500; }
-.pedido input, .pedido textarea {
+.pedido input, .pedido textarea, .pedido select {
   display: block; width: 100%; margin-top: .25rem; padding: .5rem .7rem;
   font: inherit; color: var(--azul); background: #fff; border: 1px solid var(--azul); border-radius: 6px;
 }
+.pedido select { cursor: pointer; }
+.aviso { margin: -.3rem 0 .8rem; font-size: .9rem; font-weight: 700; }
+.pilula.cheia[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .pilula.cheia { display: block; text-align: center; background: var(--azul); color: var(--creme); }
 .pilula.cheia:hover { background: var(--creme); color: var(--azul); border-color: var(--azul); }
 .link-btn { display: block; margin: .9rem auto 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

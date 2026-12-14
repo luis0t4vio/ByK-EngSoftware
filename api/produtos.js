@@ -7,7 +7,11 @@ module.exports = async (req, res) => {
     return res.status(405).json({ erro: 'Método não permitido' });
   }
 
-  const { categoria, destaque, busca } = req.query;
+  // ?categoria=a&categoria=b chega como array; usamos só o primeiro valor
+  const um = (v) => (Array.isArray(v) ? v[0] : v);
+  const categoria = um(req.query.categoria);
+  const destaque = um(req.query.destaque);
+  const busca = um(req.query.busca);
   const where = ['p.ativo = TRUE', 'c.ativa = TRUE'];
   const params = [];
 
@@ -19,7 +23,9 @@ module.exports = async (req, res) => {
     where.push('p.destaque = TRUE');
   }
   if (busca) {
-    params.push(`%${busca}%`);
+    // escapa % _ \\ para que sejam buscados como texto comum, e limita o tamanho
+    const termo = String(busca).slice(0, 80).replace(/[\\%_]/g, '\\$&');
+    params.push(`%${termo}%`);
     where.push(`p.nome ILIKE $${params.length}`);
   }
 

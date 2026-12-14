@@ -32,7 +32,7 @@
       <h1>Bateu a vontade de doce?</h1>
       <p>Quero que você prove os melhores da sua vida!</p>
       <div class="acoes">
-        <a class="pilula" href="https://wa.me/553332777070">Peça agora</a>
+        <a class="pilula" href="https://wa.me/5533999410806" data-whats>Peça agora</a>
         <a class="link" href="#cardapio">Ver cardápio</a>
       </div>
     </div>
@@ -122,10 +122,10 @@
   <footer id="contato" class="rodape">
     <img src="img/mascote.png" alt="Mascote da By K" onerror="this.remove()">
     <p>
-      <a href="https://wa.me/553332777070">WhatsApp (33) 3277-7070</a><br>
+      <a href="https://wa.me/5533999410806" data-whats data-whats-texto>WhatsApp (33) 99941-0806</a><br>
       <a href="https://instagram.com/byk.experience">@byk.experience</a>
     </p>
-    <a class="pilula" href="https://wa.me/553332777070">Peça agora</a>
+    <a class="pilula" href="https://wa.me/5533999410806" data-whats>Peça agora</a>
   </footer>
 
   <button id="barra" class="barra" type="button" hidden></button>
@@ -143,6 +143,14 @@
     <label>Observações
       <textarea id="obs" rows="3" placeholder="Ex.: retirada ou entrega, horário, qual sabor da semana"></textarea>
     </label>
+    <label for="pagamento">Forma de pagamento
+      <select id="pagamento" required>
+        <option value="" selected disabled>Selecione…</option>
+        <option value="Pix">Pix</option>
+        <option value="Cartão">Cartão</option>
+      </select>
+    </label>
+    <p id="aviso-pagamento" class="aviso" role="alert" hidden>Escolha a forma de pagamento para enviar o pedido.</p>
     <a id="enviar" class="pilula cheia" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
     <button id="limpar" class="link-btn" type="button">Limpar pedido</button>
   </dialog>
