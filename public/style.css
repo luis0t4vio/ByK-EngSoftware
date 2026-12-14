@@ -22,7 +22,7 @@ a { color: inherit; }
 .topo nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .topo nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-/* hero: o nome gigante na vertical, cortado na borda, como no cardápio impresso */
+/* hero */
 .hero {
   position: relative;
   overflow: hidden;
@@ -52,7 +52,7 @@ a { color: inherit; }
 .foto { position: relative; background: var(--azul); min-height: 340px; overflow: hidden; touch-action: pan-y; }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* blocos com filete azul no topo, como no cardápio */
+/* seções com filete superior */
 .pdv, .quem, .cardapio {
   width: min(1000px, 100% - 2 * var(--margem));
   margin: 0 auto;
@@ -74,7 +74,7 @@ a { color: inherit; }
   padding: clamp(2rem, 5vw, 3rem) var(--margem);
 }
 .rodape img { height: 90px; }
-/* o mascote é azul (#064080), mesma cor do fundo do rodapé: aqui ele fica na cor creme */
+/* mascote em creme sobre o fundo azul do rodapé */
 .rodape img { filter: brightness(0) invert(1) sepia(.12) saturate(.6); }
 .rodape p { margin: 0; }
 .rodape .pilula:hover { background: var(--creme); color: var(--azul); border-color: var(--creme); }
@@ -85,7 +85,7 @@ a { color: inherit; }
   .foto { min-height: 240px; }
 }
 
-/* pontos de venda: voz minúscula e pesada, como no post */
+/* pontos de venda */
 .pontos-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .pdv h2 { font: 800 clamp(2.4rem, 7vw, 4.5rem)/.95 var(--texto); letter-spacing: -.03em; }
 .pdv .sub { margin: .6rem 0 0; font-weight: 700; }
@@ -95,7 +95,7 @@ a { color: inherit; }
 .lojas p { margin: .4rem 0 .2rem; font-weight: 700; }
 .lojas a { font-weight: 700; }
 
-/* quem sou eu: rosto no centro e anotações com setas */
+/* quem sou eu */
 .quem { text-align: center; }
 .quem h2 { font: 400 clamp(3.2rem, 10vw, 6rem)/1 "Yellowtail", cursive; color: #f6e41c; text-shadow: 3px 3px 0 var(--azul); }
 .historia { max-width: 30rem; margin: 1rem auto 0; }
@@ -160,10 +160,10 @@ a { color: inherit; }
 .pilula.cheia:hover { background: var(--creme); color: var(--azul); border-color: var(--azul); }
 .link-btn { display: block; margin: .9rem auto 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
-/* desktop: a faixa fica fixa e cobre toda a lateral esquerda da tela; o conteúdo começa depois dela */
+/* desktop: faixa lateral fixa; o conteúdo começa depois dela */
 @media (min-width: 801px) {
   body { padding-left: var(--faixa); }
-  /* o rodapé vai até a borda da tela; a faixa para quando ele chega (ver ajustarMarca no app.js) */
+  /* o rodapé ocupa a largura toda; a faixa para ao alcançá-lo (ver posicionarMarca no app.js) */
   .rodape { margin-left: calc(-1 * var(--faixa)); padding-left: calc(var(--faixa) + var(--margem)); }
 }
 
@@ -206,7 +206,7 @@ a { color: inherit; }
   .topo nav.menu, .topo nav.menu.aberto { transition: none; }
 }
 
-/* cookie que acompanha o ponteiro dentro do quadro azul */
+/* cookie do hero */
 .cookie {
   position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none;
   width: clamp(110px, 16vw, 190px); aspect-ratio: 1; will-change: transform;

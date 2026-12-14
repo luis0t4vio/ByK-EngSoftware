@@ -1,9 +1,6 @@
-// Número que recebe os pedidos (formato internacional, só dígitos: 55 + DDD + número).
-// É a ÚNICA fonte do número: os links e o texto do site são preenchidos a partir dele.
-// Para voltar ao número original da loja: '553332777070'
+// Número que recebe os pedidos: 55 + DDD + número, só dígitos
 const WHATS = '5533999410806';
 
-// (33) 99941-0806 / (33) 3277-7070
 function formatarTelefone(d) {
   const n = d.replace(/^55/, '');
   const ddd = n.slice(0, 2), resto = n.slice(2);
@@ -11,7 +8,6 @@ function formatarTelefone(d) {
   return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
 }
 
-// links do site que abrem o WhatsApp (data-whats) e textos que mostram o número (data-whats-texto)
 document.querySelectorAll('[data-whats]').forEach((a) => { a.href = `https://wa.me/${WHATS}`; });
 document.querySelectorAll('[data-whats-texto]').forEach((e) => {
   e.textContent = `WhatsApp ${formatarTelefone(WHATS)}`;
@@ -33,7 +29,7 @@ const produtos = new Map(); // id -> produto
 let carrinho = {};          // id -> quantidade
 try {
   const salvo = JSON.parse(localStorage.getItem('carrinho') || '{}');
-  // aceita só { id: quantidade inteira positiva }; qualquer outra coisa (dado antigo/corrompido) é ignorada
+  // ignora dados antigos ou corrompidos
   for (const [id, q] of Object.entries(salvo && typeof salvo === 'object' ? salvo : {})) {
     if (Number.isInteger(q) && q > 0) carrinho[id] = q;
   }
@@ -89,7 +85,6 @@ function mensagem() {
   return t;
 }
 
-// Link "Enviar pelo WhatsApp": só funciona com a forma de pagamento escolhida
 function atualizarLink() {
   const ok = elPagamento.value !== '';
   elEnviar.setAttribute('aria-disabled', String(!ok));
@@ -125,7 +120,6 @@ function stepper(p) {
 }
 
 function atualizar() {
-  // botões + / − do cardápio
   document.querySelectorAll('[data-id]').forEach((cel) => {
     cel.replaceChildren(stepper(produtos.get(Number(cel.dataset.id))));
   });
@@ -207,7 +201,7 @@ document.getElementById('limpar').onclick = () => { carrinho = {}; salvar(); atu
 
 carregar();
 
-// "BY K EXPERIENCE": na vertical (desktop) cobre a altura da tela; no celular vira uma faixa na largura do hero
+// Marca vertical no desktop (altura da tela) e faixa horizontal no celular
 function ajustarMarca() {
   const hero = document.querySelector('.hero');
   const marcas = [...document.querySelectorAll('.hero-marca')];
@@ -224,14 +218,14 @@ function ajustarMarca() {
   marcas.forEach((m) => { m.style.fontSize = fs + 'px'; });
   document.documentElement.style.setProperty('--fs', fs + 'px');
 }
-// refaz a medida quando a fonte Unbounded termina de carregar (antes disso o texto sai com outra largura)
+// remede quando a fonte termina de carregar, pois a largura do texto muda
 document.fonts.load('800 100px Unbounded').then(ajustarMarca);
 document.fonts.addEventListener('loadingdone', ajustarMarca);
 document.fonts.ready.then(ajustarMarca);
 window.addEventListener('load', ajustarMarca);
 window.addEventListener('resize', ajustarMarca);
 
-// a faixa acompanha a rolagem, mas sobe junto com o rodapé e para acima dele
+// a faixa sobe junto com o rodapé e para acima dele
 const rodape = document.querySelector('.rodape');
 let aguardando = false;
 function posicionarMarca() {
@@ -266,7 +260,7 @@ menu.querySelectorAll('a').forEach((l) => l.addEventListener('click', () => abri
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('aberto')) abrirMenu(false); });
 window.matchMedia('(min-width: 801px)').addEventListener('change', (e) => { if (e.matches) abrirMenu(false); });
 
-// cookie que acompanha o ponteiro dentro do quadro azul do hero
+// cookie que segue o ponteiro no hero
 (function () {
   const quadro = document.querySelector('.foto');
   const cookie = document.getElementById('cookie');
@@ -302,7 +296,6 @@ window.matchMedia('(min-width: 801px)').addEventListener('change', (e) => { if (
     const r = quadro.getBoundingClientRect();
     ir(e.clientX - r.left, e.clientY - r.top);
   });
-  // ao sair do quadro, o cookie volta para o centro
   quadro.addEventListener('pointerleave', () => ir(w / 2, h / 2));
 
   window.addEventListener('resize', medir);

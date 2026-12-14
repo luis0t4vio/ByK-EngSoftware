@@ -1,7 +1,6 @@
 const pool = require('../lib/db');
 
-// GET /api/produtos
-// Filtros opcionais: ?categoria=bolos  ?destaque=true  ?busca=chocolate
+// GET /api/produtos?categoria=&destaque=&busca=
 module.exports = async (req, res) => {
   if (req.method !== 'GET') {
     return res.status(405).json({ erro: 'Método não permitido' });
@@ -23,7 +22,7 @@ module.exports = async (req, res) => {
     where.push('p.destaque = TRUE');
   }
   if (busca) {
-    // escapa % _ \\ para que sejam buscados como texto comum, e limita o tamanho
+    // escapa os curingas do ILIKE e limita o tamanho da busca
     const termo = String(busca).slice(0, 80).replace(/[\\%_]/g, '\\$&');
     params.push(`%${termo}%`);
     where.push(`p.nome ILIKE $${params.length}`);

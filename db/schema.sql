@@ -1,37 +1,26 @@
--- =====================================================
--- Banco de dados: Doceria (catálogo de produtos)
--- PostgreSQL 12+
--- =====================================================
--- Para criar o banco (rode no psql, fora deste script):
---   CREATE DATABASE doceria ENCODING 'UTF8';
---   \c doceria
--- =====================================================
+-- Doceria: catálogo de produtos (PostgreSQL 12+)
+-- Atenção: apaga as tabelas existentes. Para bancos já criados, use db/migracao_preco_variavel.sql
 
--- Limpa tudo para poder rodar o script mais de uma vez
 DROP TABLE IF EXISTS produto_imagens CASCADE;
 DROP TABLE IF EXISTS produtos CASCADE;
 DROP TABLE IF EXISTS categorias CASCADE;
 
--- -----------------------------------------------------
--- CATEGORIAS (bolos, doces, tortas, salgados...)
--- -----------------------------------------------------
+-- categorias
 CREATE TABLE categorias (
     id          INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nome        VARCHAR(80)  NOT NULL UNIQUE,
-    slug        VARCHAR(100) NOT NULL UNIQUE,   -- usado na URL: /categoria/bolos
+    slug        VARCHAR(100) NOT NULL UNIQUE,
     descricao   TEXT,
     ativa       BOOLEAN      NOT NULL DEFAULT TRUE,
     criado_em   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
--- -----------------------------------------------------
--- PRODUTOS
--- -----------------------------------------------------
+-- produtos
 CREATE TABLE produtos (
     id                INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     categoria_id      INTEGER       NOT NULL REFERENCES categorias(id),
     nome              VARCHAR(120)  NOT NULL,
-    slug              VARCHAR(140)  NOT NULL UNIQUE,   -- /produto/brigadeiro-gourmet
+    slug              VARCHAR(140)  NOT NULL UNIQUE,
     descricao         TEXT,
     ingredientes      TEXT,
     preco             NUMERIC(10,2) NOT NULL CHECK (preco >= 0),
@@ -49,15 +38,12 @@ CREATE TABLE produtos (
     criado_em         TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
     atualizado_em     TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
 
-    -- promoção precisa ser menor que o preço normal
     CONSTRAINT ck_promocao CHECK (
         preco_promocional IS NULL OR preco_promocional < preco
     )
 );
 
--- -----------------------------------------------------
--- IMAGENS DOS PRODUTOS (um produto pode ter várias fotos)
--- -----------------------------------------------------
+-- imagens dos produtos
 CREATE TABLE produto_imagens (
     id          INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     produto_id  INTEGER      NOT NULL REFERENCES produtos(id) ON DELETE CASCADE,
@@ -67,21 +53,17 @@ CREATE TABLE produto_imagens (
     ordem       SMALLINT     NOT NULL DEFAULT 0
 );
 
--- Garante no máximo UMA imagem principal por produto
+-- no máximo uma imagem principal por produto
 CREATE UNIQUE INDEX uq_imagem_principal
     ON produto_imagens (produto_id) WHERE principal;
 
--- -----------------------------------------------------
--- ÍNDICES (para deixar as buscas do site rápidas)
--- -----------------------------------------------------
+-- índices
 CREATE INDEX idx_produtos_categoria ON produtos (categoria_id);
 CREATE INDEX idx_produtos_ativo     ON produtos (ativo) WHERE ativo;
 CREATE INDEX idx_produtos_destaque  ON produtos (destaque) WHERE destaque AND ativo;
 CREATE INDEX idx_imagens_produto    ON produto_imagens (produto_id);
 
--- -----------------------------------------------------
--- TRIGGER: atualiza "atualizado_em" automaticamente
--- -----------------------------------------------------
+-- atualiza atualizado_em a cada UPDATE
 CREATE OR REPLACE FUNCTION fn_atualiza_timestamp()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -94,9 +76,7 @@ CREATE TRIGGER trg_produtos_atualizado
     BEFORE UPDATE ON produtos
     FOR EACH ROW EXECUTE FUNCTION fn_atualiza_timestamp();
 
--- =====================================================
--- DADOS DE EXEMPLO
--- =====================================================
+-- dados de exemplo
 INSERT INTO categorias (nome, slug, descricao) VALUES
     ('Bolos',           'bolos',           'Bolos caseiros e para festas'),
     ('Doces Finos',     'doces-finos',     'Brigadeiros, beijinhos e trufas'),
@@ -124,36 +104,3 @@ INSERT INTO produto_imagens (produto_id, url, texto_alt, principal, ordem) VALUE
     (1, '/img/bolo-cenoura-2.jpg', 'Fatia do bolo de cenoura', FALSE, 1),
     (3, '/img/brigadeiro-1.jpg',   'Brigadeiros gourmet', TRUE, 0),
     (5, '/img/torta-limao-1.jpg',  'Torta de limão', TRUE, 0);
-
--- =====================================================
--- CONSULTAS ÚTEIS PARA O SITE
--- =====================================================
-
--- 1) Produtos em destaque na home (com imagem principal)
--- SELECT p.id, p.nome, p.slug,
---        COALESCE(p.preco_promocional, p.preco) AS preco_final,
---        i.url AS imagem
--- FROM produtos p
--- LEFT JOIN produto_imagens i ON i.produto_id = p.id AND i.principal
--- WHERE p.ativo AND p.destaque
--- ORDER BY p.nome;
-
--- 2) Listagem de uma categoria
--- SELECT p.nome, p.preco, p.preco_promocional
--- FROM produtos p
--- JOIN categorias c ON c.id = p.categoria_id
--- WHERE c.slug = 'bolos' AND p.ativo AND c.ativa
--- ORDER BY p.nome;
-
--- 3) Busca por nome (sem diferenciar maiúsculas/minúsculas)
--- SELECT nome, preco FROM produtos
--- WHERE ativo AND nome ILIKE '%chocolate%';
-
--- 4) Produtos veganos disponíveis
--- SELECT nome, preco FROM produtos
--- WHERE ativo AND vegano AND (estoque > 0 OR sob_encomenda);
-
--- 5) Produtos com estoque baixo
--- SELECT nome, estoque FROM produtos
--- WHERE ativo AND NOT sob_encomenda AND estoque <= 5
--- ORDER BY estoque;
