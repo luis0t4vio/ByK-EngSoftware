@@ -1,4 +1,3 @@
-//const WHATS = '5533999410806'; //numero teste
 const WHATS = '553332777070'; //numero oficial
 
 function formatarTelefone(d) {
@@ -19,17 +18,18 @@ const barra = document.getElementById('barra');
 const dialogo = document.getElementById('pedido');
 const elItens = document.getElementById('itens');
 const elTotal = document.getElementById('total');
+const elLocal = document.getElementById('local');
 const elNome = document.getElementById('nome');
 const elObs = document.getElementById('obs');
-const elEnviar = document.getElementById('enviar');
 const elPagamento = document.getElementById('pagamento');
-const elAviso = document.getElementById('aviso-pagamento');
+const elErro = document.getElementById('erro');
+const elFinalizar = document.getElementById('finalizar');
+const confirmacao = document.getElementById('confirmacao');
 
-const produtos = new Map(); // id -> produto
-let carrinho = {};          // id -> quantidade
+const produtos = new Map();
+let carrinho = {};
 try {
   const salvo = JSON.parse(localStorage.getItem('carrinho') || '{}');
-  // ignora dados antigos ou corrompidos
   for (const [id, q] of Object.entries(salvo && typeof salvo === 'object' ? salvo : {})) {
     if (Number.isInteger(q) && q > 0) carrinho[id] = q;
   }
@@ -38,7 +38,6 @@ try {
 const moeda = (v) =>
   Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-// textContent evita injeção de HTML
 function el(tag, classe, texto) {
   const e = document.createElement(tag);
   if (classe) e.className = classe;
@@ -50,8 +49,10 @@ function salvar() {
   try { localStorage.setItem('carrinho', JSON.stringify(carrinho)); } catch { /* sem storage, segue */ }
 }
 
+const limite = (p) => (p.sob_encomenda ? 500 : p.estoque);
+
 function alterar(id, delta) {
-  const n = Math.max(0, (carrinho[id] || 0) + delta);
+  const n = Math.min(limite(produtos.get(id)), Math.max(0, (carrinho[id] || 0) + delta));
   if (n) carrinho[id] = n; else delete carrinho[id];
   salvar();
   atualizar();
@@ -68,7 +69,7 @@ function resumo() {
   return { n, total, variavel };
 }
 
-function mensagem() {
+function mensagem(numero) {
   const linhas = [];
   for (const [id, q] of Object.entries(carrinho)) {
     const p = produtos.get(Number(id));
@@ -76,29 +77,15 @@ function mensagem() {
     linhas.push(`${q}x ${p.nome} - ${p.preco_variavel ? 'valor a confirmar' : moeda(q * Number(p.preco_final))}`);
   }
   const { total, variavel } = resumo();
-  let t = 'Olá! Quero fazer um pedido na By K Experience:\n\n' + linhas.join('\n') +
-          '\n\nTotal: ' + moeda(total) + (variavel ? ' + itens com valor a confirmar' : '');
+  let t = `Olá! Quero fazer um pedido na By K Experience (nº ${numero}):\n\n` + linhas.join('\n') +
+          '\n\nTotal: ' + moeda(total) + (variavel ? ' + itens com valor a confirmar' : '') +
+          '\nLocal de entrega: ' + elLocal.value.trim();
   const nome = elNome.value.trim(), obs = elObs.value.trim();
-  if (nome) t += '\n\nNome: ' + nome;
+  if (nome) t += '\nNome: ' + nome;
   if (obs) t += '\nObservações: ' + obs;
   t += '\n\nForma de pagamento: ' + elPagamento.value;
   return t;
 }
-
-function atualizarLink() {
-  const ok = elPagamento.value !== '';
-  elEnviar.setAttribute('aria-disabled', String(!ok));
-  elEnviar.href = ok ? `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem())}` : '#';
-  if (ok) elAviso.hidden = true;
-}
-
-elEnviar.addEventListener('click', (e) => {
-  if (elPagamento.value === '') {
-    e.preventDefault();
-    elAviso.hidden = false;
-    elPagamento.focus();
-  }
-});
 
 function stepper(p) {
   const q = carrinho[p.id] || 0;
@@ -107,12 +94,15 @@ function stepper(p) {
   mais.type = 'button';
   mais.setAttribute('aria-label', 'Adicionar ' + p.nome);
   mais.onclick = () => alterar(p.id, 1);
+  mais.disabled = q >= limite(p);
   if (q > 0) {
     const menos = el('button', '', '−');
     menos.type = 'button';
     menos.setAttribute('aria-label', 'Remover ' + p.nome);
     menos.onclick = () => alterar(p.id, -1);
     box.append(menos, el('span', '', String(q)), mais);
+  } else if (limite(p) === 0) {
+    box.append(el('span', 'esgotado', 'Esgotado'));
   } else {
     box.append(mais);
   }
@@ -143,7 +133,6 @@ function atualizar() {
       })
     );
     elTotal.textContent = 'Total: ' + moeda(total) + (variavel ? ' + a confirmar' : '');
-    atualizarLink();
   }
 }
 
@@ -153,8 +142,10 @@ function linha(p) {
   pontos.setAttribute('aria-hidden', 'true');
   const cel = el('div', 'qtd');
   cel.dataset.id = p.id;
+  const nome = el('span', 'nome', p.nome);
+  nome.append(el('small', 'estoque', p.sob_encomenda ? 'sob encomenda' : p.estoque ? `restam ${p.estoque}` : 'esgotado'));
   li.append(
-    el('span', 'nome', p.nome),
+    nome,
     pontos,
     el('span', 'valor', p.preco_variavel ? 'Variável' : moeda(p.preco_final)),
     cel
@@ -164,13 +155,17 @@ function linha(p) {
 
 async function carregar() {
   try {
-    const resp = await fetch('/api/produtos');
+    const resp = await fetch('/api/produtos', { cache: 'no-store' });
     if (!resp.ok) throw new Error();
     const lista = await resp.json();
 
+    produtos.clear();
     lista.forEach((p) => produtos.set(p.id, p));
-    // descarta do carrinho itens que não existem mais no cardápio
-    for (const id of Object.keys(carrinho)) if (!produtos.has(Number(id))) delete carrinho[id];
+    for (const id of Object.keys(carrinho)) {
+      const p = produtos.get(Number(id));
+      const q = p ? Math.min(carrinho[id], limite(p)) : 0;
+      if (q > 0) carrinho[id] = q; else delete carrinho[id];
+    }
     salvar();
 
     const grupos = new Map();
@@ -194,14 +189,61 @@ async function carregar() {
   }
 }
 
-barra.onclick = () => { dialogo.showModal(); atualizar(); };
+async function finalizar() {
+  elErro.textContent = '';
+  if (!elLocal.value.trim()) {
+    elErro.textContent = 'Informe o local de entrega.';
+    elLocal.focus();
+    return;
+  }
+  if (!elPagamento.value) {
+    elErro.textContent = 'Escolha a forma de pagamento.';
+    elPagamento.focus();
+    return;
+  }
+  elFinalizar.disabled = true;
+  try {
+    const resp = await fetch('/api/pedidos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        itens: Object.entries(carrinho).map(([id, quantidade]) => ({ id: Number(id), quantidade })),
+        local: elLocal.value,
+        nome: elNome.value,
+        pagamento: elPagamento.value,
+        observacoes: elObs.value,
+      }),
+    });
+    const dados = await resp.json();
+    if (!resp.ok) {
+      await carregar();
+      elErro.textContent = dados.erro;
+      return;
+    }
+    document.getElementById('enviar').href =
+      `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem(dados.id))}`;
+    document.getElementById('confirmacao-texto').textContent =
+      `Pedido nº ${dados.id}. Envie a mensagem pelo WhatsApp para concluir.`;
+    carrinho = {};
+    elObs.value = '';
+    salvar();
+    dialogo.close();
+    confirmacao.showModal();
+    await carregar();
+  } catch {
+    elErro.textContent = 'Não foi possível registrar o pedido. Tente novamente.';
+  } finally {
+    elFinalizar.disabled = false;
+  }
+}
+
+barra.onclick = () => { elErro.textContent = ''; dialogo.showModal(); atualizar(); };
 dialogo.addEventListener('click', (e) => { if (e.target === dialogo) dialogo.close(); });
 document.getElementById('limpar').onclick = () => { carrinho = {}; salvar(); atualizar(); };
-[elNome, elObs, elPagamento].forEach((c) => c.addEventListener('input', atualizarLink));
+elFinalizar.onclick = finalizar;
 
 carregar();
 
-// Marca vertical no desktop (altura da tela) e faixa horizontal no celular
 function ajustarMarca() {
   const hero = document.querySelector('.hero');
   const marcas = [...document.querySelectorAll('.hero-marca')];
@@ -218,14 +260,12 @@ function ajustarMarca() {
   marcas.forEach((m) => { m.style.fontSize = fs + 'px'; });
   document.documentElement.style.setProperty('--fs', fs + 'px');
 }
-// remede quando a fonte termina de carregar, pois a largura do texto muda
 document.fonts.load('800 100px Unbounded').then(ajustarMarca);
 document.fonts.addEventListener('loadingdone', ajustarMarca);
 document.fonts.ready.then(ajustarMarca);
 window.addEventListener('load', ajustarMarca);
 window.addEventListener('resize', ajustarMarca);
 
-// a faixa sobe junto com o rodapé e para acima dele
 const rodape = document.querySelector('.rodape');
 let aguardando = false;
 function posicionarMarca() {
@@ -241,7 +281,6 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', posicionarMarca);
 posicionarMarca();
 
-// menu lateral (celular)
 const menuBtn = document.getElementById('menu-btn');
 const menu = document.getElementById('menu');
 const menuFundo = document.getElementById('menu-fundo');
@@ -260,7 +299,6 @@ menu.querySelectorAll('a').forEach((l) => l.addEventListener('click', () => abri
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('aberto')) abrirMenu(false); });
 window.matchMedia('(min-width: 801px)').addEventListener('change', (e) => { if (e.matches) abrirMenu(false); });
 
-// cookie que segue o ponteiro no hero
 (function () {
   const quadro = document.querySelector('.foto');
   const cookie = document.getElementById('cookie');
@@ -281,7 +319,7 @@ window.matchMedia('(min-width: 801px)').addEventListener('change', (e) => { if (
   function passo() {
     const dx = alvoX - x, dy = alvoY - y;
     x += dx * 0.14; y += dy * 0.14;
-    giro += (Math.max(-35, Math.min(35, dx * 0.35)) - giro) * 0.12; // inclina conforme a velocidade
+    giro += (Math.max(-35, Math.min(35, dx * 0.35)) - giro) * 0.12;
     desenhar();
     if (Math.abs(dx) + Math.abs(dy) > 0.3 || Math.abs(giro) > 0.3) requestAnimationFrame(passo);
     else rodando = false;

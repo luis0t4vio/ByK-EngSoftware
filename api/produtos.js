@@ -1,12 +1,11 @@
 const pool = require('../lib/db');
+const { renovarEstoque } = require('../lib/estoque');
 
-// GET /api/produtos?categoria=&destaque=&busca=
 module.exports = async (req, res) => {
   if (req.method !== 'GET') {
     return res.status(405).json({ erro: 'Método não permitido' });
   }
 
-  // ?categoria=a&categoria=b chega como array; usamos só o primeiro valor
   const um = (v) => (Array.isArray(v) ? v[0] : v);
   const categoria = um(req.query.categoria);
   const destaque = um(req.query.destaque);
@@ -22,7 +21,6 @@ module.exports = async (req, res) => {
     where.push('p.destaque = TRUE');
   }
   if (busca) {
-    // escapa os curingas do ILIKE e limita o tamanho da busca
     const termo = String(busca).slice(0, 80).replace(/[\\%_]/g, '\\$&');
     params.push(`%${termo}%`);
     where.push(`p.nome ILIKE $${params.length}`);
@@ -42,8 +40,9 @@ module.exports = async (req, res) => {
     ORDER BY c.id, p.id`;
 
   try {
+    await renovarEstoque();
     const { rows } = await pool.query(sql, params);
-    res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate');
+    res.setHeader('Cache-Control', 'no-store');
     res.status(200).json(rows);
   } catch (err) {
     console.error(err);

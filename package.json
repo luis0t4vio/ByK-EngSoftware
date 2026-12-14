@@ -4,10 +4,14 @@
   "description": "Site de uma doceria: HTML/CSS + Node.js + PostgreSQL, deploy na Vercel",
   "private": true,
   "scripts": {
-    "start": "vercel dev",
-    "db:criar": "psql \"$DATABASE_URL\" -f db/schema.sql"
+    "start": "node scripts/local.js",
+    "db:criar": "node scripts/criar-banco.js",
+    "test": "node --test"
   },
   "dependencies": {
     "pg": "^8.11.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

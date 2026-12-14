@@ -138,10 +138,13 @@
     <ul id="itens" class="itens"></ul>
     <p id="total" class="total"></p>
     <label>Seu nome
-      <input id="nome" type="text" autocomplete="name">
+      <input id="nome" type="text" maxlength="100" autocomplete="name">
     </label>
-    <label>Observações
-      <textarea id="obs" rows="3" placeholder="Ex.: retirada ou entrega, horário, qual sabor da semana"></textarea>
+    <label>Local de entrega
+      <input id="local" type="text" maxlength="200" autocomplete="street-address" placeholder="Ex.: Univale, bloco B">
+    </label>
+    <label>Observações (opcional)
+      <textarea id="obs" rows="3" maxlength="500" placeholder="Ex.: horário, qual sabor da semana"></textarea>
     </label>
     <label for="pagamento">Forma de pagamento
       <select id="pagamento" required>
@@ -150,9 +153,18 @@
         <option value="Cartão">Cartão</option>
       </select>
     </label>
-    <p id="aviso-pagamento" class="aviso" role="alert" hidden>Escolha a forma de pagamento para enviar o pedido.</p>
-    <a id="enviar" class="pilula cheia" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <p id="erro" class="erro" role="alert"></p>
+    <button id="finalizar" class="pilula cheia" type="button">Finalizar pedido</button>
     <button id="limpar" class="link-btn" type="button">Limpar pedido</button>
+  </dialog>
+
+  <dialog id="confirmacao" class="pedido" aria-labelledby="confirmacao-titulo">
+    <form method="dialog" class="pedido-topo">
+      <h2 id="confirmacao-titulo">Pedido registrado</h2>
+      <button aria-label="Fechar">✕</button>
+    </form>
+    <p id="confirmacao-texto"></p>
+    <a id="enviar" class="pilula cheia" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
   </dialog>
 
   <script src="app.js"></script>

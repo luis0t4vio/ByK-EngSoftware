@@ -1,0 +1,75 @@
+SISTEMA: By K Experience - cardápio digital, pedidos e estoque
+CLIENTE: Arthur Kalil, By K Experience (doceria artesanal)
+EQUIPE: [CONFIRMAR: nomes de todos os integrantes]
+DISCIPLINA: CSI485 - Engenharia de Software I - 2026/2
+
+-- ACESSO E INSTALAÇÃO --
+Repositório: https://github.com/luis0t4vio/ByK-EngSoftware
+Acesso ao MVP: http://localhost:3000 (após os passos abaixo)
+
+Requisitos: Node.js 18 ou mais novo, PostgreSQL 12 ou mais novo (rodando),
+Git, navegador atualizado. Não é preciso conta na Vercel.
+
+Passo a passo:
+1. git clone https://github.com/luis0t4vio/ByK-EngSoftware
+2. cd ByK-EngSoftware
+3. npm install
+4. Crie o arquivo .env.local na raiz com duas linhas (troque SUA_SENHA pela
+   senha do usuário postgres; se ela tiver @ : / ou #, use a forma codificada,
+   por exemplo @ vira %40):
+      DATABASE_URL=postgresql://postgres:SUA_SENHA@localhost:5432/doceria
+      DONO_SENHA=byk-teste
+5. npm run db:criar     (cria o banco e os dados fictícios; apaga dados antigos)
+6. npm start            (deixe o terminal aberto)
+7. Abra http://localhost:3000
+
+Testes automatizados (opcional): npm test
+
+-- COMO TESTAR --
+Casos de uso implementados:
+  UC01 - Fazer pedido
+  UC02 - Gerenciar estoque e pedidos
+
+Roteiro sugerido:
+UC01, fluxo normal
+  a) Em "Cardápio", clique duas vezes no + da Torta de Limão.
+  b) Clique em "Ver pedido", preencha "Local de entrega",
+     escolha a forma de pagamento e "Finalizar pedido".
+  c) Aparece o número do pedido. "Enviar pelo WhatsApp" abre a mensagem pronta
+     (NÃO é preciso enviar; o número é o da loja real).
+  d) O estoque da torta no cardápio passa de "restam 5" para "restam 3".
+UC01, extensões
+  e) Finalize um pedido sem local de entrega: o sistema pede o local.
+  f) O botão + para no limite do estoque; produto zerado aparece "Esgotado".
+  g) Estoque mudou durante a compra: abra duas abas, monte nas duas um pedido
+     com todas as tortas e finalize em ambas. A segunda é recusada.
+UC02, fluxo normal
+  h) Abra http://localhost:3000/dono.html e entre com a senha do DONO_SENHA.
+  i) Veja o pedido feito, com itens e local de entrega.
+  j) Altere "Em estoque" ou "Produção por dia" de um produto e clique "Salvar".
+     O cardápio (recarregado) mostra o novo estoque.
+UC02, extensões
+  k) "Cancelar pedido": os itens voltam ao estoque.
+  l) Senha errada: o painel não abre.
+Renovação diária: no primeiro acesso de um novo dia, o sistema soma a produção
+diária ao que sobrou. Para simular sem esperar, rode no banco:
+  UPDATE produtos SET estoque_data = estoque_data - 1;
+e recarregue o cardápio.
+
+Dados fictícios disponíveis: produtos, preços, estoques e produção diária
+criados pelo passo 5. Senha do painel: a definida no passo 4.
+
+-- LIMITAÇÕES CONHECIDAS --
+- O estoque é baixado quando o pedido é registrado, mesmo que o comprador não
+  envie a mensagem no WhatsApp. O dono pode cancelar no painel.
+- A renovação supõe produção todos os dias, inclusive os sem acesso ao site.
+  Dias sem produção precisam de ajuste manual no painel.
+- O painel tem só uma senha simples (sem usuários nem limite de tentativas).
+- Não há pagamento online nem limite contra pedidos falsos.
+- O cardápio de demonstração não é o cardápio real da loja.
+
+-- USO DE IA --
+Parte do código foi escrita com apoio de IA (Claude).
+
+-- CONTATO --
+[PREENCHER: e-mails dos integrantes]

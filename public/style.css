@@ -203,3 +203,25 @@ a { color: inherit; }
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .25));
 }
 .cookie svg { display: block; width: 100%; height: 100%; }
+
+.estoque { display: block; font-size: .8rem; line-height: 1.2; opacity: .75; }
+.esgotado { font-size: .8rem; font-weight: 700; }
+.qtd button:disabled { opacity: .35; cursor: default; }
+.qtd button:disabled:hover { background: transparent; color: var(--azul); }
+.erro { color: #a4161a; font-weight: 700; margin: 0 0 .6rem; }
+.erro:empty { display: none; }
+button.pilula { width: 100%; font: 500 1rem var(--texto); cursor: pointer; }
+
+body.painel { padding: 1.5rem var(--margem); }
+.painel main { max-width: 720px; margin: 0 auto; }
+.painel h1 { font-size: 2rem; margin-bottom: 1rem; }
+.painel h2 { margin: 1.5rem 0 .75rem; }
+.painel button.pilula { width: auto; background: transparent; color: var(--azul); }
+.painel button.pilula:hover { background: var(--azul); color: var(--creme); }
+.painel input { font: inherit; color: var(--azul); padding: .3rem .5rem; margin-left: .4rem; border: 1px solid var(--azul); border-radius: 6px; max-width: 14rem; }
+.painel input[type=number] { width: 6rem; margin-right: 1rem; }
+.cartoes { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.cartoes li { border: 2px solid var(--azul); border-radius: 12px; padding: .8rem 1rem; }
+.cartoes strong { display: block; }
+.cartoes p { margin: .2rem 0; overflow-wrap: anywhere; }
+.cartoes .cancelado { opacity: .5; }

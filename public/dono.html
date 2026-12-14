@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel By K</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="painel">
+  <main>
+    <h1>Painel By K</h1>
+    <form id="entrar">
+      <label>Senha <input id="senha" type="password" required autocomplete="current-password"></label>
+      <button class="pilula">Entrar</button>
+    </form>
+    <p id="aviso" class="erro" role="alert"></p>
+    <div id="conteudo" hidden>
+      <button id="atualizar" class="pilula" type="button">Atualizar</button>
+      <h2>Pedidos</h2>
+      <ul id="pedidos" class="cartoes"></ul>
+      <h2>Estoque</h2>
+      <ul id="estoque" class="cartoes"></ul>
+    </div>
+  </main>
+  <script src="dono.js"></script>
+</body>
+</html>

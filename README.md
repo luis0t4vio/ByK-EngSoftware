@@ -28,6 +28,9 @@ Site de cardápio e pedidos da **By K Experience**, doceria especializada em K�
 - Carrinho de compras com ajuste de quantidades, salvo no navegador (`localStorage`).
 - Produtos de preço variável, exibidos como "valor a confirmar" no pedido.
 - Seleção obrigatória da forma de pagamento (**Pix** ou **Cartão**) ao fechar o pedido.
+- Pedido registrado no banco, com local de entrega e baixa no estoque.
+- Renovação diária do estoque com a produção de cada produto.
+- Painel do dono em `/dono.html`: pedidos, cancelamento e estoque.
 - Envio do pedido pelo WhatsApp, com itens, total, nome, observações e forma de pagamento já escritos na mensagem.
 - Seções de pontos de venda e de apresentação da marca.
 - Layout responsivo, com menu lateral no celular.
@@ -48,9 +51,12 @@ Site de cardápio e pedidos da **By K Experience**, doceria especializada em K�
 ByK-EngSoftware/
 ├── api/                        # funções serverless, expostas em /api/...
 │   ├── categorias.js           # GET /api/categorias
-│   └── produtos.js             # GET /api/produtos
+│   ├── produtos.js             # GET /api/produtos
+│   ├── pedidos.js              # POST /api/pedidos
+│   └── dono.js                 # GET e POST /api/dono
 ├── db/
 │   ├── schema.sql              # criação das tabelas + dados de exemplo
+│   ├── migracoes/
 │   └── migracao_preco_variavel.sql
 ├── lib/
 │   └── db.js                   # conexão com o PostgreSQL
@@ -69,7 +75,7 @@ ByK-EngSoftware/
 - [Git](https://git-scm.com)
 - [Node.js](https://nodejs.org) 18 ou superior (inclui `npm` e `npx`)
 - Um banco PostgreSQL. Recomendado: projeto gratuito no [Neon](https://neon.tech), sem instalar nada. Também funciona com PostgreSQL 12+ local.
-- Conta na [Vercel](https://vercel.com) (necessária para o `vercel dev` e para o deploy)
+- Conta na [Vercel](https://vercel.com) (somente para o deploy)
 
 ## Instalação e execução
 
@@ -98,12 +104,10 @@ ByK-EngSoftware/
 4. Inicie o servidor de desenvolvimento:
 
    ```bash
-   npx vercel dev
+   npm start
    ```
 
-   Na primeira execução, o Vercel CLI pede login. Para rodar só localmente, responda **N** à pergunta sobre vincular a um projeto. O site abre em http://localhost:3000.
-
-> No Windows, o `vercel dev` precisa do **Modo de Desenvolvedor** ativado (Configurações → Para desenvolvedores) para criar links simbólicos.
+   O site abre em http://localhost:3000. Para testar, `npm run db:criar` monta um banco local com dados fictícios (apaga os existentes) e `npm test` roda os testes.
 
 ## Banco de dados
 
@@ -123,6 +127,8 @@ psql "$DATABASE_URL" -f db/schema.sql
 
 > **Atenção:** o `schema.sql` começa com `DROP TABLE`, então **apaga os dados existentes**. Nunca o rode em um banco que já tenha dados reais.
 
+**Banco com dados reais:** execute, em ordem, os arquivos de `db/migracoes/`.
+
 **Banco já existente** criado com uma versão antiga do schema (sem a coluna `preco_variavel`; nesse caso `GET /api/produtos` retorna erro 500):
 
 ```bash
@@ -133,7 +139,7 @@ A migração só acrescenta a coluna se ela não existir e pode ser executada ma
 
 ## API
 
-Ambas as rotas aceitam apenas `GET` (outros métodos retornam `405`) e usam cache de 60 s na Vercel.
+Além das rotas abaixo, há `POST /api/pedidos` (registra o pedido e baixa o estoque) e `GET/POST /api/dono` (cabeçalho `x-senha`).
 
 ### `GET /api/categorias`
 
@@ -181,14 +187,12 @@ Em caso de falha no banco, a resposta é `500` com `{ "erro": "..." }`, e o deta
 | Formas de pagamento | Elemento `<select id="pagamento">` em `public/index.html` |
 | Conexão com o banco | Variável de ambiente `DATABASE_URL` |
 
-> Atualmente o número está configurado para testes. O número original da loja é `553332777070`.
-
 ## Deploy
 
 O projeto está pronto para a Vercel:
 
 1. Importe o repositório do GitHub na Vercel.
-2. Em **Settings → Environment Variables**, cadastre `DATABASE_URL` com a string de conexão do Neon.
+2. Em **Settings → Environment Variables**, cadastre `DATABASE_URL` (string de conexão do Neon) e `DONO_SENHA`.
 3. A cada `git push` na branch principal, a Vercel publica automaticamente.
 
 O arquivo `.env.local` não é enviado ao GitHub (está no `.gitignore`). Nunca publique a string de conexão, pois ela contém a senha do banco.
@@ -198,7 +202,6 @@ O arquivo `.env.local` não é enviado ao GitHub (está no `.gitignore`). Nunca 
 | Sintoma | Causa provável e solução |
 |---|---|
 | `npm.ps1 não pode ser carregado` (PowerShell) | Rode `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` ou use `npm.cmd` / `npx.cmd`. |
-| `EPERM ... symlink` ao iniciar o `vercel dev` | Ative o Modo de Desenvolvedor do Windows, apague `%LOCALAPPDATA%\com.vercel.cli\Cache` e tente de novo. |
 | "Não foi possível carregar o cardápio" | Abra `/api/produtos` e veja o erro no terminal. Se aparecer `DATABASE_URL não definida`, confira o nome e o conteúdo do `.env.local` e reinicie o servidor. |
 | `column "preco_variavel" does not exist` | Rode a migração `db/migracao_preco_variavel.sql`. |
 | Mudanças no site não aparecem | Atualize com Ctrl+Shift+R para ignorar o cache do navegador. |
