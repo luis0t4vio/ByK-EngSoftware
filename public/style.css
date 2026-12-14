@@ -74,6 +74,8 @@ a { color: inherit; }
   padding: clamp(2rem, 5vw, 3rem) var(--margem);
 }
 .rodape img { height: 90px; }
+/* o mascote é azul (#064080), mesma cor do fundo do rodapé: aqui ele fica na cor creme */
+.rodape img { filter: brightness(0) invert(1) sepia(.12) saturate(.6); }
 .rodape p { margin: 0; }
 .rodape .pilula:hover { background: var(--creme); color: var(--azul); border-color: var(--creme); }
 
@@ -160,4 +162,43 @@ a { color: inherit; }
   body { padding-left: var(--faixa); }
   /* o rodapé vai até a borda da tela; a faixa para quando ele chega (ver ajustarMarca no app.js) */
   .rodape { margin-left: calc(-1 * var(--faixa)); padding-left: calc(var(--faixa) + var(--margem)); }
+}
+
+/* menu lateral no celular */
+.menu-btn, .menu-fechar, .menu-fundo { display: none; }
+
+@media (max-width: 800px) {
+  .topo { flex-wrap: nowrap; }
+  .marca { min-width: 0; }
+  .menu-btn {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px; flex: none;
+    width: 2.75rem; height: 2.75rem; padding: 0 .6rem; cursor: pointer;
+    background: transparent; border: 2px solid var(--azul); border-radius: 10px;
+  }
+  .menu-btn span { display: block; height: 2px; background: var(--azul); border-radius: 2px; }
+
+  .topo nav.menu {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 30;
+    width: min(300px, 82vw); padding: 4.5rem 1.75rem 2rem;
+    flex-direction: column; flex-wrap: nowrap; gap: .25rem;
+    background: var(--creme); border-left: 2px solid var(--azul);
+    box-shadow: -10px 0 30px rgba(10, 63, 159, .25);
+    transform: translateX(105%); visibility: hidden;
+    transition: transform .25s ease, visibility 0s linear .25s;
+    overflow-y: auto;
+  }
+  .topo nav.menu.aberto { transform: none; visibility: visible; transition: transform .25s ease; }
+  .topo nav.menu a { padding: .8rem 0; font-size: 1.2rem; border-bottom: 1px dashed var(--azul); }
+  .menu-fechar {
+    display: grid; place-items: center; position: absolute; top: 1rem; right: 1rem;
+    width: 2.5rem; height: 2.5rem; padding: 0; cursor: pointer;
+    background: transparent; color: var(--azul); border: 2px solid var(--azul); border-radius: 50%;
+    font: 700 1.1rem/1 var(--texto);
+  }
+  .menu-fundo { position: fixed; inset: 0; z-index: 20; background: rgba(10, 63, 159, .45); }
+  .menu-fundo:not([hidden]) { display: block; }
+  body.menu-aberto { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topo nav.menu, .topo nav.menu.aberto { transition: none; }
 }

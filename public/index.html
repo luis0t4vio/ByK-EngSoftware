@@ -13,12 +13,17 @@
 <body>
   <header class="topo">
     <a class="marca" href="#">By K Experience</a>
-    <nav aria-label="Principal">
+    <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <button id="menu-fechar" class="menu-fechar" type="button" aria-label="Fechar menu">✕</button>
       <a href="#cardapio">Cardápio</a>
       <a href="#pontos">Onde comprar</a>
       <a href="#sobre">Sobre</a>
       <a href="https://instagram.com/byk.experience">@byk.experience</a>
     </nav>
+    <div id="menu-fundo" class="menu-fundo" hidden></div>
   </header>
 
   <section class="hero">

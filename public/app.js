@@ -205,3 +205,22 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 window.addEventListener('resize', posicionarMarca);
 posicionarMarca();
+
+// menu lateral (celular)
+const menuBtn = document.getElementById('menu-btn');
+const menu = document.getElementById('menu');
+const menuFundo = document.getElementById('menu-fundo');
+function abrirMenu(abrir) {
+  menu.classList.toggle('aberto', abrir);
+  menuFundo.hidden = !abrir;
+  document.body.classList.toggle('menu-aberto', abrir);
+  menuBtn.setAttribute('aria-expanded', String(abrir));
+  menuBtn.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+  if (abrir) menu.querySelector('a').focus(); else if (document.activeElement && menu.contains(document.activeElement)) menuBtn.focus();
+}
+menuBtn.addEventListener('click', () => abrirMenu(!menu.classList.contains('aberto')));
+document.getElementById('menu-fechar').addEventListener('click', () => abrirMenu(false));
+menuFundo.addEventListener('click', () => abrirMenu(false));
+menu.querySelectorAll('a').forEach((l) => l.addEventListener('click', () => abrirMenu(false)));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('aberto')) abrirMenu(false); });
+window.matchMedia('(min-width: 801px)').addEventListener('change', (e) => { if (e.matches) abrirMenu(false); });
