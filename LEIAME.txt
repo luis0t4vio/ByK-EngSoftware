@@ -1,29 +1,26 @@
 SISTEMA: By K Experience - cardápio digital, pedidos e estoque
 CLIENTE: Arthur Kalil, By K Experience (doceria artesanal)
-EQUIPE: [CONFIRMAR: nomes de todos os integrantes]
+EQUIPE: Luís Otávio Corrêa Sabino, Gustavo Scholz Paiva Pinto
 DISCIPLINA: CSI485 - Engenharia de Software I - 2026/2
 
 -- ACESSO E INSTALAÇÃO --
 Repositório: https://github.com/luis0t4vio/ByK-EngSoftware
 Acesso ao MVP: http://localhost:3000 (após os passos abaixo)
 
-Requisitos: Node.js 18 ou mais novo, PostgreSQL 12 ou mais novo (rodando),
+Requisitos de software e hardware: computador comum com Windows, Linux ou macOS
+(recomendado: 4 GB de RAM), internet para baixar as dependências, Node.js 18 ou mais novo, PostgreSQL 12 ou mais novo (rodando),
 Git, navegador atualizado. Não é preciso conta na Vercel.
 
 Passo a passo:
 1. git clone https://github.com/luis0t4vio/ByK-EngSoftware
 2. cd ByK-EngSoftware
 3. npm install
-4. Crie o arquivo .env.local na raiz com duas linhas (troque SUA_SENHA pela
-   senha do usuário postgres; se ela tiver @ : / ou #, use a forma codificada,
-   por exemplo @ vira %40):
-      DATABASE_URL=postgresql://postgres:SUA_SENHA@localhost:5432/doceria
-      DONO_SENHA=byk-teste
+4. Crie o arquivo .env.local na raiz com duas linhas:
+      DATABASE_URL=postgresql://neondb_owner:npg_5fdAeI6nvHtE@ep-restless-forest-b6x5l8h8-pooler.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+      DONO_SENHA=byk123
 5. npm run db:criar     (cria o banco e os dados fictícios; apaga dados antigos)
 6. npm start            (deixe o terminal aberto)
 7. Abra http://localhost:3000
-
-Testes automatizados (opcional): npm test
 
 -- COMO TESTAR --
 Casos de uso implementados:
@@ -56,9 +53,6 @@ diária ao que sobrou. Para simular sem esperar, rode no banco:
   UPDATE produtos SET estoque_data = estoque_data - 1;
 e recarregue o cardápio.
 
-Dados fictícios disponíveis: produtos, preços, estoques e produção diária
-criados pelo passo 5. Senha do painel: a definida no passo 4.
-
 -- LIMITAÇÕES CONHECIDAS --
 - O estoque é baixado quando o pedido é registrado, mesmo que o comprador não
   envie a mensagem no WhatsApp. O dono pode cancelar no painel.
@@ -66,10 +60,8 @@ criados pelo passo 5. Senha do painel: a definida no passo 4.
   Dias sem produção precisam de ajuste manual no painel.
 - O painel tem só uma senha simples (sem usuários nem limite de tentativas).
 - Não há pagamento online nem limite contra pedidos falsos.
-- O cardápio de demonstração não é o cardápio real da loja.
-
--- USO DE IA --
-Parte do código foi escrita com apoio de IA (Claude).
+- O cardápio de demonstração é o cardápio real da loja.
 
 -- CONTATO --
-[PREENCHER: e-mails dos integrantes]
+Luís Otávio Corrêa Sabino: luis.sabino@aluno.ufop.edu.br
+Gustavo Scholz Paiva Pinto: gustavo.scholz@aluno.ufop.edu.br
